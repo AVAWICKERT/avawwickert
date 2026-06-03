@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVAWickert — Avaliação Física</title>
+<meta name="permissions-policy" content="camera=self">
+<meta name="theme-color" content="#0c0f0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AVAWickert">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230c0f0d'/><text y='.9em' font-size='80' x='10'>🏋️</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Firebase SDKs -->
+
+<style>
+/* ══════════════════════════════════════════════════════
+   AVAWickert — Design System v3
+   Fontes: Inter (UI) · DM Sans (corpo) · DM Mono (dados)
+   Referências: FitScan · Gym Dashboard · Mobile Fitness App
+══════════════════════════════════════════════════════ */
+:root{
+  /* Cores base — verde-escuro premium */
+  --bg:#0c0f0d;
+  --su:#131815;
+  --s2:#192018;
+  --s3:#1f2820;
+  --bd:#263022;
+  --bd2:#32403a;
+  --bd3:#3d4f47;
+
+  /* Accent — verde-lima (FitScan/gym) */
+  --ac:#b8f542;
+  --ac-h:#ccff55;          /* hover */
+  --ac-dim:rgba(184,245,66,.1);
+  --ac-glow:rgba(184,245,66,.22);
+  --ac-soft:rgba(184,245,66,.06);
+
+  /* Accent 2 — teal (sucesso/positivo) */
+  --ac3:#2dd4bf;
+  --ac3-dim:rgba(45,212,191,.1);
+
+  /* Texto */
+  --tx:#eef2ed;
+  --tx2:#8da896;
+  --tx3:#576e64;
+  --mt:#3d5248;
+
+  /* Semânticas */
+  --dg:#fb7185;
+  --dg-dim:rgba(251,113,133,.1);
+  --wn:#f59e0b;
+  --wn-dim:rgba(245,158,11,.1);
+  --pu:#a78bfa;
+  --pu-dim:rgba(167,139,250,.1);
+  --in:#38bdf8;
+  --in-dim:rgba(56,189,248,.1);
+
+  /* Raios */
+  --r:14px;
+  --r-sm:8px;
+  --r-lg:20px;
+  --r-xl:24px;
+
+  /* Sombras */
+  --shadow:0 8px 32px rgba(0,0,0,.5);
+  --shadow-sm:0 2px 10px rgba(0,0,0,.35);
+  --shadow-ac:0 4px 24px rgba(184,245,66,.18);
+
+  /* Fontes */
+  --f-ui:'Inter',sans-serif;
+  --f-body:'DM Sans',sans-serif;
+  --f-mono:'DM Mono',monospace;
+}
+
+/* ── RESET & BASE ── */
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--tx);
+  font-family:var(--f-body);font-size:14px;
+  min-height:100vh;-webkit-font-smoothing:antialiased;
+  line-height:1.5;
+}
+::selection{background:var(--ac-dim);color:var(--ac)}
+/* Referência de avaliação anterior */
+.has-ref::placeholder{color:rgba(184,245,66,.45)!important;font-style:italic}
+.has-ref{border-color:rgba(184,245,66,.2)!important;background:rgba(184,245,66,.03)!important}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--bd3)}
+
+.view{display:none}.view.on{display:flex;min-height:100vh;flex-direction:column}
+
+/* ══════════════════════════════════════════════════════
+   CLIENTES — TELA PRINCIPAL
+══════════════════════════════════════════════════════ */
+.ch{
+  padding:20px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--bd);
+  background:var(--su);
+  position:sticky;top:0;z-index:80;
+  backdrop-filter:blur(20px);
+}
+
+/* LOGO */
+.logo{
+  font-family:var(--f-ui);font-weight:800;font-size:22px;
+  letter-spacing:-0.5px;color:var(--tx);line-height:1;
+  display:flex;align-items:center;gap:10px;text-decoration:none;
+}
+.logo-icon{
+  width:36px;height:36px;
+  background:var(--ac);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+  box-shadow:var(--shadow-ac);
+}
+.logo-text{display:flex;flex-direction:column;gap:1px}
+.logo-name{font-size:16px;font-weight:800;letter-spacing:-0.3px;color:var(--tx)}
+.logo small{font-size:9px;color:var(--tx3);font-family:var(--f-body);font-weight:400;letter-spacing:0.8px;text-transform:uppercase}
+
+/* BOTÕES */
+.btn{
+  padding:8px 18px;
+  font-family:var(--f-ui);font-weight:600;font-size:13px;
+  letter-spacing:-0.1px;cursor:pointer;border:none;
+  transition:all .2s ease;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:6px;
+  border-radius:var(--r-sm);line-height:1;
+}
+.bp{
+  background:var(--ac);color:#0c0f0d;
+  box-shadow:var(--shadow-ac);
+}
+.bp:hover{background:var(--ac-h);transform:translateY(-1px);box-shadow:0 6px 28px rgba(184,245,66,.3)}
+.bp:active{transform:translateY(0)}
+.bo{
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--bd2);color:var(--tx2);
+}
+.bo:hover{border-color:var(--ac);color:var(--ac);background:var(--ac-soft)}
+.bd_{
+  background:transparent;
+  border:1px solid rgba(251,113,133,.3);color:var(--dg);
+}
+.bd_:hover{background:var(--dg-dim);border-color:var(--dg)}
+.bsm{padding:5px 12px;font-size:11px;border-radius:6px}
+.btn:disabled{opacity:.3;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+
+/* SEARCH BAR */
+.search-bar-wrap{
+  padding:16px 32px;
+  display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid var(--bd);
+  background:var(--su);
+}
+.search-field{
+  flex:1;background:var(--s2);border:1px solid var(--bd);
+  color:var(--tx);padding:9px 14px 9px 36px;
+  font-family:var(--f-body);font-size:13px;outline:none;
+  border-radius:var(--r-sm);transition:all .2s;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%233d5248' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.099zm-5.242 1.656a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:12px center;
+}
+.search-field:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-dim)}
+.search-field::placeholder{color:var(--mt)}
+
+/* CARDS DE CLIENTES */
+.cg{
+  padding:20px 32px 32px;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;
+}
+.cc{
+  background:var(--su);
+  border:1px solid var(--bd);
+  padding:0;cursor:pointer;transition:all .25s ease;
+  position:relative;border-radius:var(--r);overflow:hidden;
+}
+.cc-inner{padding:18px 20px 14px}
+.cc-footer{
+  padding:10px 20px;border-top:1px solid var(--bd);
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--s2);
+}
+.cc:hover{border-color:var(--bd3);transform:translateY(-3px);box-shadow:var(--shadow)}
+.cc-accent-bar{height:3px;background:linear-gradient(90deg,var(--ac),var(--ac3));opacity:0;transition:opacity .25s}
+.cc:hover .cc-accent-bar{opacity:1}
+.cn{
+  font-family:var(--f-ui);font-weight:700;font-size:16px;
+  letter-spacing:-0.2px;margin-bottom:4px;color:var(--tx);
+}
+.cm{font-size:12px;color:var(--tx2);line-height:1.4}
+.ctg{
+  background:var(--ac-dim);border:1px solid rgba(184,245,66,.2);
+  color:var(--ac);font-size:10px;font-weight:600;
+  letter-spacing:0.3px;padding:3px 10px;
+  display:inline-flex;align-items:center;gap:4px;
+  margin-top:8px;border-radius:20px;
+  font-family:var(--f-ui);
+}
+.cac{display:flex;gap:5px}
+.cdt{
+  font-size:11px;color:var(--tx3);
+  font-family:var(--f-mono);font-weight:400;
+}
+.es{
+  grid-column:1/-1;text-align:center;
+  padding:80px 20px;
+}
+.es-icon{font-size:52px;margin-bottom:16px;opacity:.3;display:block}
+.et{
+  font-family:var(--f-ui);font-weight:700;font-size:17px;
+  color:var(--tx3);letter-spacing:-0.2px;margin-bottom:6px;
+}
+.es-sub{font-size:13px;color:var(--mt)}
+
+/* ══════════════════════════════════════════════════════
+   APP — SIDEBAR + MAIN
+══════════════════════════════════════════════════════ */
+.app{display:flex;flex:1}
+
+/* SIDEBAR */
+.sb{
+  width:240px;
+  background:var(--su);
+  border-right:1px solid var(--bd);
+  display:flex;flex-direction:column;
+  position:fixed;height:100vh;z-index:100;overflow-y:auto;
+}
+
+/* Botão voltar */
+.bb{
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:500;
+  color:var(--tx3);cursor:pointer;
+  padding:12px 18px;
+  transition:all .18s;
+  border-bottom:1px solid var(--bd);
+  font-family:var(--f-ui);
+  letter-spacing:-0.1px;
+}
+.bb:hover{color:var(--ac);background:var(--ac-soft)}
+.bb-icon{font-size:14px;opacity:.7}
+
+/* Cabeçalho do cliente na sidebar */
+.sl{
+  padding:16px 18px 14px;
+  border-bottom:1px solid var(--bd);
+  background:linear-gradient(180deg,var(--s2),var(--su));
+}
+.sl-avatar{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,var(--ac-dim),var(--ac3-dim));
+  border:1px solid var(--bd2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--f-ui);font-weight:700;font-size:14px;color:var(--ac);
+  margin-bottom:10px;flex-shrink:0;
+}
+.sc{
+  font-family:var(--f-ui);font-weight:700;font-size:13px;
+  color:var(--tx);line-height:1.3;letter-spacing:-0.2px;
+}
+.sc small{
+  display:block;font-size:9px;color:var(--tx3);
+  font-family:var(--f-body);margin-top:3px;font-weight:400;
+  text-transform:uppercase;letter-spacing:0.8px;
+}
+
+/* NAV */
+.nav{padding:12px 0;flex:1}
+.ns{
+  padding:10px 18px 4px;
+  font-size:9px;color:var(--tx3);
+  letter-spacing:1.5px;text-transform:uppercase;
+  font-weight:700;font-family:var(--f-ui);
+}
+.ni{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 14px;cursor:pointer;
+  transition:all .18s;
+  border-radius:var(--r-sm);margin:1px 8px;
+  font-size:13px;color:var(--tx2);font-weight:500;
+  font-family:var(--f-ui);letter-spacing:-0.1px;
+  position:relative;
+}
+.ni-icon{
+  width:28px;height:28px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;background:transparent;
+  transition:all .18s;flex-shrink:0;
+}
+.ni:hover{background:var(--s3);color:var(--tx)}
+.ni:hover .ni-icon{background:var(--s2)}
+.ni.on{
+  background:var(--ac-dim);color:var(--ac);font-weight:600;
+}
+.ni.on .ni-icon{background:rgba(184,245,66,.15)}
+.ni.on::after{
+  content:'';position:absolute;right:0;top:20%;bottom:20%;
+  width:3px;background:var(--ac);border-radius:2px 0 0 2px;
+}
+.nd{display:none}
+.sa{padding:12px;border-top:1px solid var(--bd)}
+
+/* MAIN */
+.mn{margin-left:240px;flex:1;display:flex;flex-direction:column}
+
+/* TOPBAR */
+.tb{
+  background:rgba(19,24,21,.85);
+  border-bottom:1px solid var(--bd);
+  padding:11px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+}
+.tt{
+  font-family:var(--f-ui);font-weight:700;font-size:14px;
+  letter-spacing:-0.2px;color:var(--tx2);
+  display:flex;align-items:center;gap:8px;
+}
+.tt strong{color:var(--tx);font-weight:800}
+.tt span{color:var(--ac)}
+
+/* PROGRESS BAR */
+.pw{display:flex;align-items:center;gap:10px}
+.pl{font-size:11px;color:var(--tx3);font-family:var(--f-ui);font-weight:500}
+.pt_{width:140px;height:4px;background:var(--bd);border-radius:2px;overflow:hidden}
+.pf{
+  height:100%;
+  background:linear-gradient(90deg,var(--ac3),var(--ac));
+  border-radius:2px;transition:width .6s cubic-bezier(.4,0,.2,1);
+}
+.pp{
+  font-family:var(--f-mono);font-size:11px;
+  color:var(--ac);font-weight:700;min-width:30px;
+}
+
+/* SEÇÕES */
+.ct_{padding:24px;flex:1}
+.sec{display:none}
+.sec.on{display:block;animation:fi .3s cubic-bezier(.4,0,.2,1)}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTION HEADER */
+.sh{
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:22px;padding-bottom:18px;
+  border-bottom:1px solid var(--bd);
+}
+.sn{
+  font-family:var(--f-ui);font-weight:800;font-size:13px;
+  color:var(--ac);letter-spacing:-0.2px;
+  background:var(--ac-dim);border:1px solid rgba(184,245,66,.2);
+  padding:6px 12px;border-radius:var(--r-sm);
+  white-space:nowrap;
+}
+.sh-info{display:flex;flex-direction:column;gap:2px}
+.stg{
+  font-size:10px;letter-spacing:1px;text-transform:uppercase;
+  color:var(--tx3);font-weight:600;font-family:var(--f-ui);
+}
+.sti{
+  font-family:var(--f-ui);font-weight:800;font-size:22px;
+  letter-spacing:-0.4px;color:var(--tx);
+}
+
+/* GRID */
+.g{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+/* CARDS */
+.card{
+  background:var(--su);border:1px solid var(--bd);
+  padding:16px;border-radius:var(--r);
+}
+.ctit{
+  font-size:10px;letter-spacing:0.8px;text-transform:uppercase;
+  color:var(--tx3);margin-bottom:14px;
+  display:flex;align-items:center;gap:8px;font-weight:700;
+  font-family:var(--f-ui);
+}
+.ctit::after{content:'';flex:1;height:1px;background:var(--bd)}
+
+/* FORM */
+.fi{margin-bottom:12px}
+.fi label{
+  display:block;font-size:10px;color:var(--tx2);
+  letter-spacing:0.2px;margin-bottom:5px;font-weight:600;
+  font-family:var(--f-ui);
+}
+.fi input,.fi select,.fi textarea{
+  width:100%;background:var(--s2);border:1px solid var(--bd);
+  color:var(--tx);padding:9px 12px;
+  font-family:var(--f-body);font-size:13px;outline:none;
+  transition:all .2s;-webkit-appearance:none;
+  border-radius:var(--r-sm);
+}
+.fi input:focus,.fi select:focus,.fi textarea:focus{
+  border-color:var(--ac);background:var(--s3);
+  box-shadow:0 0 0 3px var(--ac-dim);
+}
+.fi input::placeholder{color:var(--mt)}
+.fi textarea{resize:vertical;min-height:70px;line-height:1.6}
+.fi select option{background:var(--s2)}
+.uw{position:relative}.uw input{padding-right:44px}
+.un{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  font-family:var(--f-mono);font-size:10px;color:var(--tx3);
+  pointer-events:none;font-weight:500;
+}
+
+/* RADIO / CHECK */
+.rg{display:flex;flex-wrap:wrap;gap:6px}
+.ri{
+  padding:6px 14px;border:1px solid var(--bd);cursor:pointer;
+  font-size:12px;transition:all .18s;user-select:none;
+  border-radius:20px;font-weight:500;color:var(--tx2);
+  font-family:var(--f-ui);letter-spacing:-0.1px;
+}
+.ri:hover{border-color:var(--bd2);color:var(--tx);background:var(--s3)}
+.ri.sel{border-color:var(--ac);color:var(--ac);background:var(--ac-dim);font-weight:600}
+.ckg{display:flex;flex-wrap:wrap;gap:6px}
+.ci{
+  background:var(--s2);border:1px solid var(--bd);
+  padding:5px 11px;cursor:pointer;transition:all .18s;
+  user-select:none;font-size:12px;border-radius:var(--r-sm);
+  color:var(--tx2);font-family:var(--f-body);
+}
+.ci:hover{border-color:var(--bd2);color:var(--tx)}
+.ci.ck{border-color:var(--ac);color:var(--ac);background:var(--ac-dim);font-weight:600}
+
+/* SLIDER */
+.sw{display:flex;align-items:center;gap:10px}
+.sw input[type=range]{
+  flex:1;-webkit-appearance:none;height:4px;
+  background:var(--bd);border:none;outline:none;padding:0;border-radius:2px;
+}
+.sw input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:16px;height:16px;
+  background:var(--ac);cursor:pointer;border-radius:50%;
+  box-shadow:0 0 10px var(--ac-glow);
+  transition:transform .15s;
+}
+.sw input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
+.sv_{font-family:var(--f-mono);font-size:13px;color:var(--ac);width:34px;text-align:right;font-weight:700}
+
+/* RESULT CARDS */
+.rc{
+  background:var(--s2);border:1px solid var(--bd);
+  padding:12px 15px;border-radius:var(--r-sm);
+}
+.rl{
+  font-size:10px;color:var(--tx3);margin-bottom:4px;
+  font-weight:600;font-family:var(--f-ui);letter-spacing:0.2px;
+}
+.rv{
+  font-family:var(--f-ui);font-weight:800;font-size:28px;
+  color:var(--ac);line-height:1.1;letter-spacing:-0.5px;
+}
+.ru{font-size:11px;color:var(--tx3);margin-top:2px;font-family:var(--f-body)}
+
+/* TAGS / BADGES */
+.tag{
+  display:inline-flex;align-items:center;
+  padding:3px 10px;font-size:10px;font-weight:700;
+  letter-spacing:0.3px;border:1px solid;border-radius:20px;
+  font-family:var(--f-ui);
+}
+.tg{color:var(--ac3);border-color:rgba(45,212,191,.3);background:var(--ac3-dim)}
+.ty{color:var(--ac);border-color:rgba(184,245,66,.3);background:var(--ac-dim)}
+.to{color:var(--wn);border-color:rgba(245,158,11,.3);background:var(--wn-dim)}
+.tr{color:var(--dg);border-color:rgba(251,113,133,.3);background:var(--dg-dim)}
+
+/* IMC BAR */
+.imcs{margin-top:14px}
+.imct{height:8px;background:linear-gradient(to right,#60a5fa,#4ade80,#b8f542,#fb923c,#f87171);border-radius:4px}
+.imcpw{position:relative;height:0}
+.imcp{
+  position:absolute;top:-13px;transform:translateX(-50%);
+  width:18px;height:18px;background:var(--tx);
+  border:3px solid var(--ac);border-radius:50%;
+  transition:left .6s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 0 12px var(--ac-glow);
+}
+.imcl{display:flex;justify-content:space-between;margin-top:10px;font-size:9px;color:var(--tx3);font-weight:500}
+
+/* DOBRAS TABLE */
+.dtbl{width:100%;border-collapse:collapse}
+.dtbl th{
+  text-align:left;font-size:9px;color:var(--tx3);
+  padding:6px 8px;border-bottom:1px solid var(--bd);
+  font-weight:700;text-transform:uppercase;letter-spacing:0.8px;
+  font-family:var(--f-ui);
+}
+.dtbl td{padding:5px 8px}
+.dtbl tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+.dtbl input{
+  background:transparent;border:none;border-bottom:1px solid var(--bd);
+  color:var(--tx);font-family:var(--f-mono);font-size:12px;
+  width:64px;padding:3px 0;outline:none;text-align:right;
+  transition:border-color .15s;
+}
+.dtbl input:focus{border-bottom-color:var(--ac)}
+.dlb{font-size:12px;color:var(--tx2);font-family:var(--f-body)}
+.dmd{font-family:var(--f-mono);font-size:12px;color:var(--ac);font-weight:700}
+
+/* BOTTOM NAV */
+.bnav{
+  display:flex;justify-content:space-between;
+  padding:14px 24px;border-top:1px solid var(--bd);
+  background:var(--su);align-items:center;
+}
+.bind{font-size:11px;color:var(--tx3);font-weight:600;font-family:var(--f-ui)}
+
+/* JUMP DISPLAY */
+.jd{
+  text-align:center;padding:24px 20px;
+  background:var(--s2);border:1px solid var(--bd);
+  border-radius:var(--r);position:relative;overflow:hidden;
+}
+.jd::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,var(--ac-dim),transparent 65%);
+  pointer-events:none;
+}
+.jv{
+  font-family:var(--f-ui);font-weight:900;font-size:60px;
+  color:var(--ac);line-height:1;letter-spacing:-2px;position:relative;
+}
+
+/* MODAIS */
+.mb{
+  position:fixed;inset:0;background:rgba(0,0,0,.75);
+  z-index:999;display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.mb.open{display:flex}
+.mo{
+  background:var(--su);
+  border:1px solid var(--bd2);
+  padding:28px;width:92%;max-width:580px;
+  max-height:90vh;overflow-y:auto;
+  animation:fi .25s cubic-bezier(.4,0,.2,1);
+  border-radius:var(--r-lg);box-shadow:var(--shadow);
+}
+.mtit{
+  font-family:var(--f-ui);font-weight:800;font-size:22px;
+  letter-spacing:-0.4px;margin-bottom:4px;color:var(--tx);
+}
+.msub{font-size:13px;color:var(--tx2);margin-bottom:20px;line-height:1.5}
+.mac{display:flex;gap:9px;margin-top:20px;justify-content:flex-end}
+
+/* LAUDO */
+.lw{background:var(--su);border:1px solid var(--bd);padding:22px;border-radius:var(--r)}
+.lh{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  padding-bottom:16px;border-bottom:2px solid var(--ac);margin-bottom:18px;
+}
+.ll{font-family:var(--f-ui);font-weight:900;font-size:24px;letter-spacing:-0.5px;color:var(--ac)}
+.ls_{margin-bottom:14px}
+.lst{
+  font-size:9px;font-weight:700;color:var(--ac3);
+  margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid var(--bd);
+  text-transform:uppercase;letter-spacing:1px;font-family:var(--f-ui);
+}
+.lr{
+  display:flex;justify-content:space-between;
+  padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:12px;
+}
+.lk{color:var(--tx3);font-family:var(--f-ui);font-size:11px}
+.lv{font-family:var(--f-mono);color:var(--tx);font-size:12px}
+.lnr{color:var(--mt)!important;font-style:italic}
+
+/* DINAMÔMETRO */
+.dr{border:1px solid var(--bd);margin-bottom:8px;padding:12px 14px;background:var(--s2);border-radius:var(--r-sm)}
+.drh{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.drl{font-size:12px;font-weight:600;color:var(--tx);font-family:var(--f-ui)}
+
+/* 1RM */
+.rmc{background:var(--s2);border:1px solid var(--bd);padding:12px;border-radius:var(--r-sm)}
+.rmr{
+  font-family:var(--f-ui);font-weight:800;font-size:28px;
+  color:var(--ac);line-height:1;letter-spacing:-0.5px;
+}
+.rmf{font-size:10px;color:var(--tx3);margin-top:3px;font-family:var(--f-ui)}
+
+/* NOTIFICAÇÃO */
+.notif{
+  position:fixed;bottom:20px;right:20px;
+  background:var(--su);
+  border:1px solid var(--bd2);
+  color:var(--tx);
+  padding:12px 18px;
+  font-family:var(--f-ui);font-weight:600;font-size:13px;
+  transform:translateY(80px);opacity:0;
+  transition:all .4s cubic-bezier(.175,.885,.32,1.275);
+  z-index:9999;border-radius:var(--r-sm);
+  box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:8px;
+  border-left:3px solid var(--ac);
+}
+.notif::before{content:'✓';color:var(--ac);font-weight:800}
+.notif.show{transform:translateY(0);opacity:1}
+
+/* MISC */
+.dv{height:1px;background:var(--bd);margin:14px 0}
+.fu{
+  border:2px dashed var(--bd);padding:22px;text-align:center;
+  cursor:pointer;transition:all .2s;color:var(--mt);font-size:13px;
+  border-radius:var(--r);font-family:var(--f-body);
+}
+.fu:hover{border-color:var(--ac);color:var(--ac);background:var(--ac-soft)}
+.foto-slot{
+  border:2px dashed var(--bd);cursor:pointer;transition:all .2s;
+  position:relative;min-height:140px;display:flex;flex-direction:column;
+  border-radius:var(--r);overflow:hidden;
+}
+.foto-slot:hover{border-color:var(--ac);background:var(--ac-soft)}
+.foto-inner{flex:1;display:flex;align-items:center;justify-content:center}
+.foto-preview{position:absolute;inset:0}
+.foto-placeholder{text-align:center;padding:18px;color:var(--mt)}
+.foto-actions{
+  display:flex;gap:5px;padding:8px;
+  background:rgba(0,0,0,.75);backdrop-filter:blur(8px);
+  position:absolute;bottom:0;left:0;right:0;
+  border-radius:0 0 var(--r) var(--r);
+}
+
+/* ══════════════════════════════════════════════════════
+   RESPONSIVO MOBILE
+══════════════════════════════════════════════════════ */
+@media(max-width:768px){
+  /* Sidebar → Bottom Navigation */
+  .sb{
+    width:100%;height:62px;bottom:0;top:auto;
+    flex-direction:row;
+    border-right:none;border-top:1px solid var(--bd);
+    overflow:hidden;z-index:200;
+    background:rgba(19,24,21,.95);
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  }
+  .bb,.sl,.ns,.sa{display:none!important}
+  .nav{
+    display:flex;flex-direction:row;align-items:stretch;
+    padding:0;width:100%;overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .nav::-webkit-scrollbar{display:none}
+  .ni{
+    flex-direction:column;align-items:center;justify-content:center;
+    padding:6px 4px;font-size:9px;gap:3px;
+    border-radius:0;margin:0;flex:1;min-width:50px;
+    border-left:none;border-top:2px solid transparent;
+    font-family:var(--f-ui);font-weight:500;color:var(--tx3);
+  }
+  .ni-icon{
+    width:22px;height:22px;font-size:14px;border-radius:5px;
+    background:transparent;
+  }
+  .ni:hover{background:var(--ac-soft);color:var(--ac)}
+  .ni.on{
+    background:transparent;color:var(--ac);font-weight:700;
+    border-top-color:var(--ac);
+  }
+  .ni.on .ni-icon{background:var(--ac-dim)}
+  .ni.on::after{display:none}
+
+  /* Main */
+  .mn{margin-left:0;padding-bottom:62px}
+
+  /* Topbar */
+  .tb{padding:10px 14px}
+  .tt{font-size:13px}.pt_{width:80px}
+
+  /* Content */
+  .ct_{padding:14px}
+
+  /* Grids */
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .g2.k{grid-template-columns:repeat(2,1fr)}
+
+  /* Section header */
+  .sh{gap:10px;margin-bottom:16px;padding-bottom:14px}
+  .sn{font-size:11px;padding:4px 10px}
+  .sti{font-size:18px;letter-spacing:-0.3px}
+
+  /* Cards */
+  .card{border-radius:var(--r-sm);padding:13px}
+  .rv{font-size:22px}
+  .jv{font-size:48px;letter-spacing:-2px}
+
+  /* Modais full-bottom */
+  .mo{border-radius:var(--r-lg) var(--r-lg) 0 0;max-width:100%;margin-top:auto;max-height:88vh}
+  .mb{align-items:flex-end}
+
+  /* Botões */
+  .btn{justify-content:center;font-size:13px}
+
+  /* Clientes */
+  .ch{padding:14px 16px;flex-wrap:wrap;gap:10px}
+  .cg{padding:14px 14px 76px;gap:10px}
+  .search-bar-wrap{padding:10px 14px}
+
+  /* Notif acima bottom nav */
+  .notif{bottom:72px;left:12px;right:12px;text-align:left}
+  .bnav{padding:10px 14px}
+}
+
+@media(max-width:480px){
+  .g2{grid-template-columns:1fr}
+  .sti{font-size:16px}
+  .rv{font-size:20px}
+  .logo-name{font-size:14px}
+}
+
+/* SYNC */
+.sync-dot{width:8px;height:8px;border-radius:50%;background:var(--ac);animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.sync-ok{color:var(--ac3)!important}.sync-err{color:var(--dg)!important}
+/* HISTÓRICO */
+.av-card{background:var(--s2);border:1px solid var(--bd);border-radius:var(--r-sm);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:all .2s}
+.av-card:hover{border-color:var(--bd2);background:var(--s3)}
+.av-card-active{border-color:var(--ac)!important;background:var(--ac-dim)!important}
+.av-num{font-family:var(--f-ui);font-weight:800;font-size:22px;color:var(--ac);width:36px;text-align:center;flex-shrink:0}
+.av-info{flex:1;min-width:0}
+.av-date{font-family:var(--f-ui);font-weight:700;font-size:14px;color:var(--tx);margin-bottom:2px}
+.av-detail{font-size:11px;color:var(--tx2)}
+.av-actions{display:flex;gap:6px;flex-shrink:0}
+/* COMPARATIVO */
+.comp-table{width:100%;border-collapse:collapse}
+.comp-table th{padding:8px 12px;background:var(--s2);font-family:var(--f-ui);font-weight:700;font-size:11px;color:var(--tx2);border:1px solid var(--bd);text-align:left}
+.comp-table th.av1{color:var(--ac)}
+.comp-table th.av2{color:var(--ac3)}
+.comp-table td{padding:7px 12px;border:1px solid var(--bd);font-size:12px;vertical-align:top}
+.comp-table tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+.comp-section{font-family:var(--f-ui);font-weight:800;font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:1px;padding:10px 12px 4px;border:1px solid var(--bd);background:var(--su)}
+.delta-up{color:var(--ac3);font-weight:700}
+.delta-down{color:var(--dg);font-weight:700}
+.delta-eq{color:var(--mt)}
+@media print{
+  .sb,.tb,.bnav,.sa,.bb,.mb,.notif,#sync-indicator{display:none!important}
+  .mn{margin-left:0}.sec{display:block!important}
+  body{background:#fff;color:#000}
+  .card,.rc{border:1px solid #ddd;border-radius:4px}
+}
+</style>
+</head>
+<body>
+
+<!-- VIEW CLIENTES -->
+<div class="view on" id="view-clients">
+  <div class="ch">
+    <div><div class="logo">AVAWickert<small>Sistema de Avaliação Física</small></div></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn bo" onclick="importarJSON()">📂 Importar</button>
+      <button class="btn bo" onclick="exportarTodos()">💾 Backup</button>
+      <button class="btn bp" onclick="abrirModalNovo()">+ Novo cliente</button>
+    </div>
+  </div>
+  <div style="padding:14px 34px;display:flex;gap:8px">
+    <input style="flex:1;background:var(--s2);border:1px solid var(--bd);color:var(--tx);padding:9px 13px;font-family:'Roboto',sans-serif;font-size:14px;outline:none" placeholder="Buscar por nome ou objetivo..." id="search" oninput="filtrar()" onfocus="this.style.borderColor='var(--ac)'" onblur="this.style.borderColor='var(--bd)'">
+  </div>
+  <div class="cg" id="cgrid"></div>
+</div>
+
+<!-- VIEW APP -->
+<div class="view" id="view-app">
+  <div class="app">
+    <aside class="sb">
+      <div class="bb" onclick="voltarClientes()">← Clientes</div>
+      <div class="sl">
+        <div class="sl-avatar" id="sb-avatar">A</div>
+        <div class="sc" id="sbnome">Novo aluno</div>
+        <div id="sb-status" class="sc"><small>Em andamento</small></div>
+      </div>
+      <nav class="nav" id="sidenav"></nav>
+      <div class="sa">
+        <button class="btn bp" onclick="abrirModalSalvar()" style="width:100%;margin-bottom:7px;font-size:13px">💾 Salvar</button>
+        <button class="btn bo" onclick="abrirLaudo()" style="width:100%;font-size:11px;margin-bottom:7px">📄 Laudo</button>
+        <button class="btn bo" onclick="abrirHistorico()" style="width:100%;font-size:11px;color:var(--ac3);border-color:var(--ac3)">📊 Histórico</button>
+      </div>
+    </aside>
+    <main class="mn">
+      <div class="tb">
+        <div class="tt">Avaliação <strong><span id="tbnome">—</span></strong></div>
+        <div class="pw">
+          <span class="pl">Progresso</span>
+          <div class="pt_"><div class="pf" id="pfill" style="width:12%"></div></div>
+          <span class="pp" id="pct">12%</span>
+        </div>
+      </div>
+      <div class="ct_" id="seccont"></div>
+      <div class="bnav">
+        <button class="btn bo" id="bprev" onclick="navSec(-1)">← Anterior</button>
+        <span class="bind" id="secind">1 / 8</span>
+        <button class="btn bp" id="bnext" onclick="navSec(1)">Próximo →</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- MODAL NOVO CLIENTE -->
+<div class="mb" id="m-novo">
+  <div class="mo">
+    <div class="mtit">Novo cliente</div>
+    <div class="msub">Dados básicos. Os detalhes serão preenchidos na avaliação.</div>
+    <div class="fi"><label>Nome completo *</label><input type="text" id="nc-nome" placeholder="Ex: João da Silva"></div>
+    <div class="g g2">
+      <div class="fi"><label>Nascimento</label><input type="text" id="nc-nasc" placeholder="DD/MM/AAAA" maxlength="10" oninput="maskDate(this)" inputmode="numeric"></div>
+      <div class="fi"><label>Sexo</label><select id="nc-sexo"><option value="">Selecione</option><option value="M">Masculino</option><option value="F">Feminino</option></select></div>
+    </div>
+    <div class="g g2">
+      <div class="fi"><label>Telefone</label><input type="tel" id="nc-tel" placeholder="(51) 99999-9999"></div>
+      <div class="fi"><label>Objetivo</label><select id="nc-obj"><option value="">—</option><option>Emagrecimento</option><option>Hipertrofia muscular</option><option>Condicionamento físico</option><option>Reabilitação</option><option>Performance atlética</option><option>Saúde geral</option></select></div>
+    </div>
+    <div class="mac">
+      <button class="btn bo" onclick="fModal('m-novo')">Cancelar</button>
+      <button class="btn bp" onclick="criarCliente()">Criar e avaliar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL SALVAR -->
+<div class="mb" id="m-salvar">
+  <div class="mo" style="max-width:420px">
+    <div class="mtit">Salvar avaliação</div>
+    <div class="msub">Escolha como salvar os dados deste cliente.</div>
+    <div style="display:flex;flex-direction:column;gap:9px">
+      <button class="btn bp" onclick="salvarNav()" style="width:100%;padding:12px;font-size:15px">💾 Salvar no navegador</button>
+      <button class="btn bo" onclick="salvarJSON()" style="width:100%;padding:12px;font-size:15px">📥 Salvar + baixar JSON</button>
+      <button class="btn bo" onclick="salvarLaudo()" style="width:100%;padding:12px;font-size:15px">📄 Salvar + ver laudo</button>
+    </div>
+    <div class="mac" style="justify-content:flex-start">
+      <button class="btn bo bsm" onclick="fModal('m-salvar')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL LAUDO -->
+<div class="mb" id="m-laudo">
+  <div class="mo" style="max-width:760px">
+    <div class="mtit">Laudo completo</div>
+    <div class="msub" id="laudometa">—</div>
+    <div id="laudobody"></div>
+    <div class="mac">
+      <button class="btn bo" onclick="fModal('m-laudo')">Fechar</button>
+      <button class="btn bo" onclick="exportarClienteJSON(clienteAtual)">💾 JSON</button>
+      <button class="btn bp" onclick="imprimirLaudo()">🖨️ Imprimir / PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="notif" id="notif">✓</div>
+<input type="file" id="imp-inp" accept=".json" style="display:none" onchange="procImport(event)">
+
+<!-- MODAL HISTÓRICO -->
+<div class="mb" id="m-historico">
+  <div class="mo" style="max-width:800px">
+    <div class="mtit">Histórico de Avaliações</div>
+    <div class="msub" id="hist-meta">—</div>
+    <div id="hist-lista" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px"></div>
+    <div class="mac" style="justify-content:space-between">
+      <button class="btn bo" onclick="fModal('m-historico')">Fechar</button>
+      <button class="btn bp" onclick="novaAvaliacao()" id="btn-nova-av">+ Nova Avaliação</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL COMPARATIVO -->
+<div class="mb" id="m-comparativo">
+  <div class="mo" style="max-width:900px">
+    <div class="mtit">Comparativo de Avaliações</div>
+    <div class="msub" id="comp-meta">Selecione duas avaliações para comparar</div>
+    <div id="comp-body"></div>
+    <div class="mac">
+      <button class="btn bo" onclick="fModal('m-comparativo')">Fechar</button>
+      <button class="btn bp" onclick="imprimirComparativo()">🖨️ Imprimir</button>
+    </div>
+  </div>
+</div>
+
+<!-- INDICADOR DE SYNC -->
+<div id="sync-indicator" style="position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--su);border:1px solid var(--bd2);padding:6px 14px;border-radius:20px;font-size:11px;font-family:var(--f-ui);font-weight:600;color:var(--tx2);z-index:9998;display:none;align-items:center;gap:6px;box-shadow:var(--shadow-sm)">
+  <div class="sync-dot"></div><span id="sync-msg">Sincronizando...</span>
+</div>
+
+
+
+<!-- ═══ SCRIPTS — Firebase + App (ordem garantida) ═══ -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script>
+// ── Firebase init (após SDKs carregarem) ──
+(function initFirebase(){
+  const cfg = {
+    apiKey: "AIzaSyDYAeoVPUkBLb2gXnRF_vnhr3BfcsaDil4",
+    authDomain: "avawickert.firebaseapp.com",
+    projectId: "avawickert",
+    storageBucket: "avawickert.firebasestorage.app",
+    messagingSenderId: "876670784127",
+    appId: "1:876670784127:web:9c5ab620b90fac21e9a54a"
+  };
+  try {
+    firebase.initializeApp(cfg);
+    window._db = firebase.firestore();
+    window._fbReady = true;
+  } catch(e) {
+    console.warn('Firebase offline — modo local ativo');
+  }
+})();
+
+// ── Código principal do app ──
+
+// ═══════════════════════════════════════
+// CONSTANTES
+// ═══════════════════════════════════════
+const SECS=[
+  {id:'identificacao',icon:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>`,label:'Identificação',group:'Cadastro'},
+  {id:'anamnese',icon:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="15" x2="12" y2="15"/></svg>`,label:'Anamnese',group:'Cadastro'},
+  {id:'composicao',icon:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>`,label:'Composição',group:'Avaliação'},
+  {id:'forca',icon:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14"/><path d="M18 5v14"/><path d="M6 12h12"/><circle cx="4" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="20" cy="19" r="2"/></svg>`,label:'Força',group:'Testes'},
+  {id:'cardio',icon:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,label:'Cardiovascular',group:'Testes'},
+  {id:'funcional',icon:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`,label:'Funcional',group:'Testes'},
+  {id:'flexibilidade',icon:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v5l3 3"/><path d="M5 17c2-2 4-3 7-3s5 1 7 3"/><path d="M8 21l4-4 4 4"/></svg>`,label:'Flexibilidade',group:'Testes'},
+  {id:'laudo',icon:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>`,label:'Laudo Final',group:'Resultado'},
+];
+const DINO=[
+  {id:'biceps',lb:'Bíceps (Flexão Cotovelo)',ic:'💪'},
+  {id:'triceps',lb:'Tríceps (Extensão Cotovelo)',ic:'💪'},
+  {id:'ombrolat',lb:'Ombro Lateral (Abdução)',ic:'🙆'},
+  {id:'ombrofront',lb:'Ombro Frontal (Flexão)',ic:'🙆'},
+  {id:'supino',lb:'Peito — Supino',ic:'🏋️'},
+  {id:'terra',lb:'Levantamento Terra',ic:'🏋️'},
+  {id:'extjoelho',lb:'Extensão de Joelho',ic:'🦵'},
+  {id:'flexjoelho',lb:'Flexão de Joelho',ic:'🦵'},
+  {id:'remada',lb:'Remada',ic:'🚣'},
+  {id:'puxada',lb:'Puxada / Lat Pulldown',ic:'🚣'},
+];
+const DOBRAS=['Peitoral','Axilar Média','Tríceps','Subescapular','Abdominal','Supra-ilíaca','Coxa'];
+
+// ═══════════════════════════════════════
+// ESTADO
+// ═══════════════════════════════════════
+let clientes={}, clienteAtual=null, secaoAtual=0;
+let mjStream=null, mjGravando=false, mjTentativas=[], mjBrightnessPrev=null, mjAnimFrame=null;
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+// ═══════════════════════════════════════
+// FIREBASE + DADOS
+// ═══════════════════════════════════════
+let fbReady = false;
+
+function syncIndicator(msg, type='sync'){
+  const el=document.getElementById('sync-indicator');
+  const msg_el=document.getElementById('sync-msg');
+  const dot=el?.querySelector('.sync-dot');
+  if(!el)return;
+  el.style.display='flex';
+  msg_el.textContent=msg;
+  el.className='';
+  el.style.cssText='position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--su);border:1px solid var(--bd2);padding:6px 14px;border-radius:20px;font-size:11px;font-family:var(--f-ui);font-weight:600;z-index:9998;display:flex;align-items:center;gap:6px;box-shadow:var(--shadow-sm)';
+  if(type==='ok'){el.style.borderColor='var(--ac3)';msg_el.style.color='var(--ac3)';if(dot)dot.style.background='var(--ac3)';setTimeout(()=>el.style.display='none',2000);}
+  else if(type==='err'){el.style.borderColor='var(--dg)';msg_el.style.color='var(--dg)';if(dot)dot.style.background='var(--dg)';setTimeout(()=>el.style.display='none',3000);}
+  else{msg_el.style.color='var(--tx2)';if(dot)dot.style.background='var(--ac)';}
+}
+
+async function carregarClientesFirebase(){
+  if(!window._fb)return false;
+  try{
+    syncIndicator('Carregando clientes...');
+    const db=window._db; const getDocs=(ref)=>ref.get(); const collection=(d,p)=>d.collection(p);
+    const snap=await getDocs(collection(db,'clientes'));
+    clientes={};
+    snap.forEach(d=>{clientes[d.id]={...d.data(),id:d.id}});
+    localStorage.setItem('avaw_v1',JSON.stringify(clientes));
+    syncIndicator('Dados carregados','ok');
+    return true;
+  }catch(e){
+    console.warn('Firebase offline, usando localStorage',e);
+    syncIndicator('Modo offline','err');
+    return false;
+  }
+}
+
+async function salvarClienteFirebase(id){
+  if(!window._fb)return;
+  try{
+    const db=window._db;
+    const c={...clientes[id]};
+    delete c.avaliacoes;
+    await db.collection('clientes').doc(id).set(c);
+  }catch(e){console.warn('Erro ao salvar no Firebase',e);}
+}
+
+async function deletarClienteFirebase(id){
+  if(!window._fb)return;
+  try{
+    const db=window._db;
+    const snap=await db.collection('clientes').doc(id).collection('avaliacoes').get();
+    const proms=[];
+    snap.forEach(d=>proms.push(d.ref.delete()));
+    await Promise.all(proms);
+    await db.collection('clientes').doc(id).delete();
+  }catch(e){console.warn('Erro ao deletar no Firebase',e);}
+}
+
+async function salvarAvFB(clienteId, avId, dados){
+  if(!window._fb)return;
+  try{
+    const db=window._db;
+    await db.collection('clientes').doc(clienteId).collection('avaliacoes').doc(avId).set(dados);
+  }catch(e){console.warn('Erro ao salvar avaliação no Firebase',e);}
+}
+
+async function carregarAvaliacoesFirebase(clienteId){
+  if(!window._fb)return[];
+  try{
+    const db=window._db;
+    const snap=await db.collection('clientes').doc(clienteId).collection('avaliacoes').orderBy('dataSalvo','desc').get();
+    const avs=[];
+    snap.forEach(d=>avs.push({...d.data(),avId:d.id}));
+    return avs;
+  }catch(e){console.warn('Erro ao carregar avaliações',e);return[];}
+}
+
+window.onload=()=>{
+  // Carregar localStorage primeiro (instantâneo)
+  try{clientes=JSON.parse(localStorage.getItem('avaw_v1')||'{}')}catch(e){clientes={}}
+  renderClientes();
+  buildSidebar();
+  buildSecs();
+  // Depois sincronizar com Firebase
+  if(window._fbReady){
+    fbReady=true;
+    carregarClientesFirebase().then(ok=>{if(ok)renderClientes();});
+  } else {
+    window.addEventListener('fbReady',()=>{
+      fbReady=true;
+      carregarClientesFirebase().then(ok=>{if(ok)renderClientes();});
+    });
+  }
+};
+
+function saveLS(){
+  localStorage.setItem('avaw_v1',JSON.stringify(clientes));
+}
+
+// ═══════════════════════════════════════
+// VIEWS
+// ═══════════════════════════════════════
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById(id).classList.add('on')}
+
+// ═══════════════════════════════════════
+// CLIENTES
+// ═══════════════════════════════════════
+function renderClientes(filtro=''){
+  const g=document.getElementById('cgrid');
+  const ids=Object.keys(clientes).filter(id=>{
+    if(!filtro)return true;
+    const c=clientes[id];
+    return (c.nome||'').toLowerCase().includes(filtro.toLowerCase())||(c.objetivo||'').toLowerCase().includes(filtro.toLowerCase());
+  }).sort((a,b)=>(clientes[b].updatedAt||0)-(clientes[a].updatedAt||0));
+  if(!ids.length){g.innerHTML=`<div class="es"><div class="ei">🏋️</div><div class="et">${filtro?'Sem resultados':'Nenhum cliente'}</div><div style="margin-top:8px;font-size:12px;color:var(--mt)">${filtro?'':'Clique em "+ Novo Cliente" para começar'}</div></div>`;return}
+  g.innerHTML=ids.map(id=>{
+    const c=clientes[id],dt=c.updatedAt?new Date(c.updatedAt).toLocaleDateString('pt-BR'):'—';
+    const ini=(c.nome||'?').charAt(0).toUpperCase();
+    const obj=c.objetivo||'';
+    const objColor=obj.includes('Hipertrofia')?'#a78bfa':obj.includes('Emagrecimento')?'#f59e0b':obj.includes('Performance')?'#38bdf8':obj.includes('Reabilitação')?'#fb7185':'#b8f542';
+    const nAv=(c.avaliacoes?.length||0);
+    return`<div class="cc" onclick="abrirCliente('${id}')">
+      <div class="cc-accent-bar"></div>
+      <div class="cc-inner">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+          <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:0">
+            <div style="width:44px;height:44px;border-radius:12px;background:${objColor}18;border:1px solid ${objColor}33;display:flex;align-items:center;justify-content:center;font-family:var(--f-ui);font-weight:800;font-size:17px;color:${objColor};flex-shrink:0">${ini}</div>
+            <div style="min-width:0">
+              <div class="cn">${c.nome||'Sem nome'}</div>
+              <div class="cm">${c.sexo==='M'?'♂':c.sexo==='F'?'♀':''}${c.idade?' '+c.idade+' anos':''}</div>
+              ${obj?`<span class="ctg" style="border-color:${objColor}33;color:${objColor};background:${objColor}11">${obj}</span>`:''}
+            </div>
+          </div>
+          <div class="cac" onclick="event.stopPropagation()">
+            <button class="btn bo bsm" onclick="event.stopPropagation();exportarClienteJSON('${id}')" title="Exportar">💾</button>
+            <button class="btn bd_ bsm" onclick="event.stopPropagation();deletarCliente('${id}')" title="Excluir">✕</button>
+          </div>
+        </div>
+      </div>
+      <div class="cc-footer">
+        <div class="cdt">📅 ${dt}</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          ${nAv>0?`<span style="font-size:10px;font-family:var(--f-ui);font-weight:700;color:var(--ac3);background:var(--ac3-dim);border:1px solid var(--ac3);padding:2px 8px;border-radius:10px">📊 ${nAv} av.</span>`:''}
+          <span style="font-size:11px;color:var(--ac);font-weight:600;font-family:var(--f-ui)">Abrir →</span>
+        </div>
+      </div>
+    </div>`}).join('');
+}
+function filtrar(){renderClientes(document.getElementById('search').value)}
+function abrirModalNovo(){['nc-nome','nc-tel'].forEach(id=>document.getElementById(id).value='');['nc-nasc','nc-sexo','nc-obj'].forEach(id=>document.getElementById(id).value='');oModal('m-novo')}
+function criarCliente(){
+  const nome=document.getElementById('nc-nome').value.trim();
+  if(!nome){alert('Nome é obrigatório');return}
+  const id='c_'+Date.now(),nasc=document.getElementById('nc-nasc').value;
+  const idadeCalc=nasc&&nasc.length>=10?calcIdade(nasc):null;
+  clientes[id]={id,nome,sexo:document.getElementById('nc-sexo').value,objetivo:document.getElementById('nc-obj').value,telefone:document.getElementById('nc-tel').value,nascimento:nasc,idade:idadeCalc,createdAt:Date.now(),updatedAt:Date.now(),dados:{}};
+  saveLS();
+  salvarClienteFirebase(id).then(()=>syncIndicator('Cliente salvo na nuvem ☁️','ok'));
+  fModal('m-novo');abrirCliente(id);
+}
+async function deletarCliente(id){
+  if(!confirm(`Excluir ${clientes[id]?.nome}? Esta ação não pode ser desfeita.`))return;
+  syncIndicator('Excluindo...');
+  await deletarClienteFirebase(id);
+  delete clientes[id];saveLS();renderClientes();
+  syncIndicator('Excluído','ok');
+}
+function abrirCliente(id){
+  clienteAtual=id;const c=clientes[id];
+  document.getElementById('tbnome').textContent=(c.nome||'').toUpperCase();
+  const _ini=(c.nome||'?').charAt(0).toUpperCase();
+  document.getElementById('sb-avatar').textContent=_ini;
+  document.getElementById('sbnome').textContent=c.nome||'Novo aluno';
+  document.getElementById('sb-status').textContent='Em andamento';
+  secaoAtual=0;showView('view-app');renderSec(0);
+  preencherCampos();
+  injetarDadosCadastro(c);
+  updateSidebar();updateProgress();updateNavBtns();
+  mjTentativas=[];
+}
+function injetarDadosCadastro(c){
+  // CAMPOS FIXOS — sempre preenchidos, independente da avaliação
+  function setFixo(id,val){const el=document.getElementById(id);if(el&&val)el.value=val;}
+  setFixo('fav_nome', c.nome);
+  setFixo('fav_nasc', c.nascimento);
+  setFixo('fav_sexo', c.sexo);
+  setFixo('fav_tel',  c.telefone);
+  setFixo('fav_objetivo', c.objetivo);
+  if(c.nome) syncNome(c.nome);
+  if(c.nascimento && c.nascimento.length>=10) syncIdade();
+  // Sincronizar PA e glicose da anamnese → força (sempre ao abrir)
+  setTimeout(()=>{
+    const s=document.getElementById('fav_pa_sist')?.value;
+    const d=document.getElementById('fav_pa_diast')?.value;
+    const fs=document.getElementById('ft_pa_sist');
+    const fd=document.getElementById('ft_pa_diast');
+    if(fs&&s) fs.value=s;
+    if(fd&&d) fd.value=d;
+    if(s&&d) classPAFt();
+    // FC repouso anamnese → cardio
+    const fcAn=document.getElementById('fav_fc_rep_an')?.value;
+    const fcCooper=document.getElementById('cooper_fc_rep');
+    const fcCardio=document.getElementById('fav_fc_rep');
+    if(fcAn&&fcCooper&&!fcCooper.value) fcCooper.value=fcAn;
+    if(fcAn&&fcCardio&&!fcCardio.value) fcCardio.value=fcAn;
+  },200);
+}
+function voltarClientes(){showView('view-clients');renderClientes()}
+
+// ═══════════════════════════════════════
+// SIDEBAR
+// ═══════════════════════════════════════
+function buildSidebar(){
+  const nav=document.getElementById('sidenav');let gr='';
+  nav.innerHTML=SECS.map((s,i)=>{
+    let h='';
+    if(s.group!==gr){h+=`<div class="ns">${s.group}</div>`;gr=s.group}
+    h+=`<div class="ni" id="ni-${s.id}" onclick="goSec(${i})">
+      <div class="ni-icon" style="color:var(--tx2)">${s.icon}</div>
+      <span>${s.label}</span>
+    </div>`;
+    return h}).join('');
+}
+function updateSidebar(){SECS.forEach((s,i)=>{const el=document.getElementById('ni-'+s.id);if(el)el.className='ni'+(i===secaoAtual?' on':'')})}
+
+// ═══════════════════════════════════════
+// SEÇÕES — BUILD
+// ═══════════════════════════════════════
+function buildSecs(){
+  document.getElementById('seccont').innerHTML=SECS.map((s,i)=>`<div class="sec" id="sec-${s.id}">${htmlSec(s.id,i)}</div>`).join('');
+  initDino();initDobras();
+  const _hoje=new Date();
+  document.getElementById('fav_data').value=String(_hoje.getDate()).padStart(2,'0')+'/'+String(_hoje.getMonth()+1).padStart(2,'0')+'/'+_hoje.getFullYear();
+}
+
+function hdr(idx){
+  const s=SECS[idx],num=String(idx+1).padStart(2,'0');
+  return`<div class="sh"><div class="sn">${num}</div><div><div class="stg">${s.group}</div><div class="sti">${s.label.toUpperCase()}</div></div></div>`;
+}
+
+// ── CAMPO helpers ──
+function fi(id,lbl,type='text',extra='',placeholder=''){return`<div class="fi"><label>${lbl}</label><input type="${type}" id="${id}" placeholder="${placeholder}" ${extra}></div>`}
+function fu(id,lbl,unit,extra='',placeholder='0'){return`<div class="fi"><label>${lbl}</label><div class="uw"><input type="number" id="${id}" placeholder="${placeholder}" ${extra}><span class="un">${unit}</span></div></div>`}
+function rc(id,lbl,unit='',sz='27px'){return`<div class="rc"><div class="rl">${lbl}</div><div class="rv" id="${id}" style="font-size:${sz}">—</div>${unit?`<div class="ru">${unit}</div>`:''}</div>`}
+function rtag(id){return`<div class="rc"><div class="rl">Classificação</div><div style="margin-top:5px" id="${id}"><span class="tag ty">—</span></div></div>`}
+
+function htmlSec(id,idx){
+  const h=hdr(idx);
+  const map={
+// ─────────────────────────────────────────────────────────────────
+identificacao: h+`
+<div class="g g2">
+  <div class="card"><div class="ctit">Dados Pessoais</div>
+    <div class="g g2">
+      <div class="fi" style="grid-column:1/-1"><label>Nome Completo</label><input type="text" id="fav_nome" placeholder="Ex: João da Silva" oninput="syncNome(this.value)"></div>
+      <div class="fi"><label>Nascimento</label><input type="text" id="fav_nasc" placeholder="DD/MM/AAAA" maxlength="10" oninput="maskDate(this);syncIdade()" inputmode="numeric"></div>
+      <div class="fi"><label>Idade</label><input id="fav_idade" readonly style="background:var(--bg);color:var(--ac);font-family:'Roboto Mono',monospace"></div>
+      <div class="fi"><label>Sexo Biológico</label><select id="fav_sexo"><option value="">Selecione</option><option value="M">Masculino</option><option value="F">Feminino</option></select></div>
+      <div class="fi"><label>Telefone</label><input type="tel" id="fav_tel" placeholder="(51) 99999-9999"></div>
+      <div class="fi" style="grid-column:1/-1"><label>Email</label><input type="email" id="fav_email" placeholder="email@exemplo.com"></div>
+    </div>
+  </div>
+  <div class="card"><div class="ctit">Contexto</div>
+    <div class="fi"><label>Profissão</label><input type="text" id="fav_profissao" placeholder="Ex: Professor, Engenheiro..."></div>
+    <div class="fi"><label>Objetivo Principal</label>
+      <select id="fav_objetivo"><option value="">Selecione</option><option>Emagrecimento</option><option>Hipertrofia muscular</option><option>Condicionamento físico</option><option>Reabilitação</option><option>Performance atlética</option><option>Saúde geral</option></select>
+    </div>
+    <div class="fi"><label>Nível de Experiência</label>
+      <div class="rg" id="rg-nivel"><div class="ri sel" onclick="selRG('rg-nivel',this)">Iniciante</div><div class="ri" onclick="selRG('rg-nivel',this)">Intermediário</div><div class="ri" onclick="selRG('rg-nivel',this)">Avançado</div><div class="ri" onclick="selRG('rg-nivel',this)">Atleta</div></div>
+    </div>
+    <div class="fi"><label>Data da Avaliação</label><input type="text" id="fav_data" placeholder="DD/MM/AAAA" maxlength="10" oninput="maskDate(this)" inputmode="numeric"></div>
+    <div class="fi"><label>Avaliador</label><input type="text" id="fav_avaliador" placeholder="Nome do profissional"></div>
+  </div>
+</div>
+<div class="card" style="margin-top:10px"><div class="ctit">Fotos de Progresso</div>
+  <div style="font-size:11px;color:var(--mt);margin-bottom:10px;line-height:1.6">
+    Toque em uma posição para abrir a câmera ou escolher uma foto da galeria. Funciona em Chrome e Safari no celular.
+  </div>
+  <div class="g g3" id="fotos-grid">
+    <div class="foto-slot" id="foto-frente" onclick="abrirFoto('frente')">
+      <div class="foto-inner">
+        <div class="foto-preview" id="prev-frente" style="display:none"><img id="img-frente" style="width:100%;height:100%;object-fit:cover;border-radius:0"></div>
+        <div class="foto-placeholder" id="ph-frente">
+          <div style="font-size:26px">📸</div>
+          <div style="font-size:12px;font-weight:600;margin-top:5px">Frente</div>
+          <div style="font-size:10px;color:var(--mt);margin-top:3px">Câmera ou galeria</div>
+        </div>
+      </div>
+      <div class="foto-actions" id="fac-frente" style="display:none">
+        <button class="btn bp bsm" onclick="event.stopPropagation();abrirFoto('frente')" style="flex:1;padding:5px 8px;font-size:10px">📷 Trocar</button>
+        <button class="btn bd_ bsm" onclick="event.stopPropagation();removerFoto('frente')" style="padding:5px 8px;font-size:10px">✕</button>
+      </div>
+    </div>
+    <div class="foto-slot" id="foto-lateral" onclick="abrirFoto('lateral')">
+      <div class="foto-inner">
+        <div class="foto-preview" id="prev-lateral" style="display:none"><img id="img-lateral" style="width:100%;height:100%;object-fit:cover;border-radius:0"></div>
+        <div class="foto-placeholder" id="ph-lateral">
+          <div style="font-size:26px">📸</div>
+          <div style="font-size:12px;font-weight:600;margin-top:5px">Lateral</div>
+          <div style="font-size:10px;color:var(--mt);margin-top:3px">Câmera ou galeria</div>
+        </div>
+      </div>
+      <div class="foto-actions" id="fac-lateral" style="display:none">
+        <button class="btn bp bsm" onclick="event.stopPropagation();abrirFoto('lateral')" style="flex:1;padding:5px 8px;font-size:10px">📷 Trocar</button>
+        <button class="btn bd_ bsm" onclick="event.stopPropagation();removerFoto('lateral')" style="padding:5px 8px;font-size:10px">✕</button>
+      </div>
+    </div>
+    <div class="foto-slot" id="foto-costas" onclick="abrirFoto('costas')">
+      <div class="foto-inner">
+        <div class="foto-preview" id="prev-costas" style="display:none"><img id="img-costas" style="width:100%;height:100%;object-fit:cover;border-radius:0"></div>
+        <div class="foto-placeholder" id="ph-costas">
+          <div style="font-size:26px">📸</div>
+          <div style="font-size:12px;font-weight:600;margin-top:5px">Costas</div>
+          <div style="font-size:10px;color:var(--mt);margin-top:3px">Câmera ou galeria</div>
+        </div>
+      </div>
+      <div class="foto-actions" id="fac-costas" style="display:none">
+        <button class="btn bp bsm" onclick="event.stopPropagation();abrirFoto('costas')" style="flex:1;padding:5px 8px;font-size:10px">📷 Trocar</button>
+        <button class="btn bd_ bsm" onclick="event.stopPropagation();removerFoto('costas')" style="padding:5px 8px;font-size:10px">✕</button>
+      </div>
+    </div>
+  </div>
+  <!-- Input oculto para captura de foto -->
+  <input type="file" id="foto-input" accept="image/*" capture="environment" style="display:none" onchange="processarFoto(event)">
+  <input type="file" id="foto-input-gallery" accept="image/*" style="display:none" onchange="processarFoto(event)">
+  <!-- Mini modal: câmera ou galeria -->
+  <div id="foto-choice-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9998;align-items:flex-end;justify-content:center">
+    <div style="background:var(--su);width:100%;max-width:500px;padding:20px;border-top:1px solid var(--bd2)">
+      <div style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;margin-bottom:14px" id="foto-choice-title">Adicionar foto</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button class="btn bp" onclick="usarCamera()" style="width:100%;padding:13px;font-size:14px">📷 Abrir câmera</button>
+        <button class="btn bo" onclick="usarGaleria()" style="width:100%;padding:13px;font-size:14px">🖼️ Escolher da galeria</button>
+        <button class="btn bo" onclick="fecharFotoModal()" style="width:100%;padding:10px;font-size:13px;color:var(--mt)">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>`,
+// ─────────────────────────────────────────────────────────────────
+anamnese: h+`
+<div class="g g2">
+  <div class="card"><div class="ctit">Histórico de Saúde</div>
+    <div class="fi"><label>Doenças / Condições</label>
+      <div class="ckg">${['Hipertensão','Diabetes','Cardiopatia','Obesidade','Osteoporose','Depressão/Ansiedade','Tireoide','Colesterol alto','Nenhuma'].map(d=>`<div class="ci" onclick="toggleCk(this)">${d}</div>`).join('')}</div>
+    </div>
+    <div class="fi"><label>Lesões / Cirurgias</label><textarea id="fav_lesoes" placeholder="Descreva lesões ou cirurgias relevantes..."></textarea></div>
+    <div class="fi"><label>Medicamentos em uso</label><textarea id="fav_medicamentos" placeholder="Liste os medicamentos utilizados..."></textarea></div>
+  </div>
+  <div class="card"><div class="ctit">Hábitos de Vida</div>
+    <div class="fi"><label>Horas de sono</label><div class="sw"><input type="range" min="3" max="12" value="7" id="fav_sono" oninput="document.getElementById('sv_sono').textContent=this.value"><span class="sv_" id="sv_sono">7</span></div></div>
+    <div class="fi"><label>Nível de estresse (1–10)</label><div class="sw"><input type="range" min="1" max="10" value="5" id="fav_estresse" oninput="document.getElementById('sv_est').textContent=this.value"><span class="sv_" id="sv_est">5</span></div></div>
+    <div class="fi"><label>Frequência de exercício</label>
+      <div class="rg" id="rg-freq"><div class="ri sel" onclick="selRG('rg-freq',this)">Sedentário</div><div class="ri" onclick="selRG('rg-freq',this)">1–2x/sem</div><div class="ri" onclick="selRG('rg-freq',this)">3–4x/sem</div><div class="ri" onclick="selRG('rg-freq',this)">5+x/sem</div></div>
+    </div>
+    <div class="fi"><label>Hidratação diária</label><div class="sw"><input type="range" min="0.5" max="5" step="0.5" value="2" id="fav_hidrat" oninput="document.getElementById('sv_hid').textContent=this.value+'L'"><span class="sv_" id="sv_hid">2L</span></div></div>
+    <div class="fi"><label>Qualidade da alimentação</label>
+      <div class="rg" id="rg-alim"><div class="ri" onclick="selRG('rg-alim',this)">Muito ruim</div><div class="ri" onclick="selRG('rg-alim',this)">Ruim</div><div class="ri sel" onclick="selRG('rg-alim',this)">Regular</div><div class="ri" onclick="selRG('rg-alim',this)">Boa</div><div class="ri" onclick="selRG('rg-alim',this)">Excelente</div></div>
+    </div>
+  </div>
+</div>
+<div class="card" style="margin-top:10px"><div class="ctit">Sinais Vitais em Repouso</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;align-items:start">
+    <div class="fi" style="margin:0"><label>PA Sistólica</label><div class="uw"><input type="number" id="fav_pa_sist" placeholder="120" oninput="syncPA();classPA()"><span class="un">mmHg</span></div></div>
+    <div class="fi" style="margin:0"><label>PA Diastólica</label><div class="uw"><input type="number" id="fav_pa_diast" placeholder="80" oninput="syncPA();classPA()"><span class="un">mmHg</span></div></div>
+    <div class="fi" style="margin:0"><label>Glicose em jejum</label><div class="uw"><input type="number" id="fav_glicose" placeholder="100" oninput="syncGlicose()"><span class="un">mg/dL</span></div></div>
+    <div class="fi" style="margin:0"><label>FC Repouso</label>
+      <div class="uw"><input type="number" id="fav_fc_rep_an" placeholder="70" oninput="syncFCRep()"><span class="un">bpm</span></div>
+      <div style="font-size:9px;color:var(--ac);margin-top:3px">→ Preenche FC em Cardiovascular</div>
+    </div>
+    <div class="rc" style="grid-column:span 2">
+      <div class="rl">Status PA / Glicose / FC</div>
+      <div style="margin-top:4px" id="pa-class-an"><span class="tag ty">—</span></div>
+      <div style="font-size:10px;color:var(--mt);margin-top:4px" id="glic-an">Glicose: —</div>
+      <div style="font-size:10px;color:var(--mt);margin-top:2px" id="fc-an">FC repouso: —</div>
+      <div style="font-size:10px;color:rgba(232,255,0,.55);margin-top:6px;border-top:1px solid var(--bd);padding-top:5px">
+        ↓ PA, Glicose e FC sincronizados para Cooper e Frequência Cardíaca
+      </div>
+    </div>
+  </div>
+  <div class="fi" style="margin-top:10px"><label>Observações / Queixas</label><textarea id="fav_obs_anamnese" placeholder="Queixas principais, histórico familiar..."></textarea></div>
+</div>`,
+// ─────────────────────────────────────────────────────────────────
+composicao: h+`
+<div class="g g3" style="margin-bottom:10px">
+  <div class="card"><div class="ctit">Biometria Base</div>
+    ${fu('fav_peso','Peso','kg','step="0.1" oninput="calcIMC();calcComposicao()"')}
+    ${fu('fav_altura','Altura','cm','step="0.5" oninput="calcIMC()"')}
+    ${fu('fav_enverg','Envergadura','cm','step="0.5"')}
+  </div>
+  <div class="card" style="grid-column:span 2"><div class="ctit">IMC</div>
+    <div class="g g3" style="gap:9px;margin-bottom:11px">
+      ${rc('imc_val','IMC','kg/m²','26px')}${rc('pi_min','Peso Ideal mín','kg','22px')}${rc('pi_max','Peso Ideal máx','kg','22px')}
+    </div>
+    <div class="imcs"><div class="imct"></div><div class="imcpw"><div class="imcp" id="imcp" style="left:30%"></div></div>
+      <div class="imcl"><span>Baixo &lt;18.5</span><span>Normal 18.5–25</span><span>Sobrepeso 25–30</span><span>Ob.I 30–35</span><span>Ob.II+ &gt;35</span></div>
+    </div>
+    <div style="margin-top:8px;font-size:11px" id="imc_class" style="color:var(--mt)">Aguardando dados</div>
+  </div>
+</div>
+<div class="card" style="margin-bottom:10px"><div class="ctit">Circunferências (cm)</div>
+  <div class="g g4">
+    ${[['c_pescoco','Pescoço'],['c_ombros','Ombros'],['c_torax','Tórax repouso'],['c_torax_ins','Tórax inspiração'],['c_cintura','Cintura'],['c_abdomen','Abdômen'],['c_quadril','Quadril'],['c_braco_dr','Braço D relax'],['c_braco_dc','Braço D contr.'],['c_braco_er','Braço E relax'],['c_braco_ec','Braço E contr.'],['c_antebr_d','Antebraço D'],['c_antebr_e','Antebraço E'],['c_coxa_d','Coxa D'],['c_coxa_e','Coxa E'],['c_pant_d','Panturrilha D'],['c_pant_e','Panturrilha E']].map(([id,lbl])=>fu(id,lbl,'cm',`step="0.5"${(id==='c_cintura'||id==='c_quadril')?' oninput="calcRCQ()"':''}`,'0.0')).join('')}
+    <div class="rc"><div class="rl">RCQ</div><div class="rv" id="rcq_val" style="font-size:22px">—</div><div style="font-size:10px;color:var(--mt);margin-top:3px" id="rcq_cls">—</div></div>
+  </div>
+</div>
+<div class="g g2">
+  <div class="card"><div class="ctit">Instrumento de Medição</div>
+    <div class="rg" id="rg-inst" style="margin-bottom:13px">
+      <div class="ri sel" onclick="selRG('rg-inst',this);toggleInst('compasso')">🔬 Compasso Pollock</div>
+      <div class="ri" onclick="selRG('rg-inst',this);toggleInst('paquimetro')">📐 Paquímetro Ósseo</div>
+      <div class="ri" onclick="selRG('rg-inst',this);toggleInst('direto')">📊 % Direto</div>
+    </div>
+    <div id="wrap-compasso">
+      <table class="dtbl"><thead><tr><th>Dobra</th><th>M1 mm</th><th>M2 mm</th><th>Média</th></tr></thead><tbody id="dobras-body"></tbody></table>
+      <div class="dv"></div>
+      <div class="fi"><label>Protocolo</label><div class="rg" id="rg-proto"><div class="ri sel" onclick="selRG('rg-proto',this);calcDobras()">Pollock 7</div><div class="ri" onclick="selRG('rg-proto',this);calcDobras()">Pollock 3</div></div></div>
+    </div>
+    <div id="wrap-paquimetro" style="display:none">
+      <div class="ctit">Paquímetro Ósseo — Diâmetros (mm)</div>
+      <div style="font-size:11px;color:var(--tx2);line-height:1.7;margin-bottom:12px;background:var(--s2);border:1px solid var(--bd);padding:10px 12px;border-radius:var(--r-sm)">
+        Avalia o diâmetro ósseo para cálculo do <strong style="color:var(--ac)">somatótipo</strong>, determinação da massa muscular e composição corporal. Use paquímetro de pequena escala (Vernier ou digital).
+      </div>
+      <div class="g g2">
+        <div class="fi"><label>Biestiloide — Pulso (mm)</label>
+          <div style="font-size:9px;color:var(--mt);margin-bottom:4px">Entre os processos estiloides do rádio e da ulna</div>
+          <div class="uw"><input type="number" id="paq_biestiloide" step="0.1" placeholder="0.0"><span class="un">mm</span></div>
+        </div>
+        <div class="fi"><label>Bipicondiliano — Cotovelo (mm)</label>
+          <div style="font-size:9px;color:var(--mt);margin-bottom:4px">Entre os epicôndilos lateral e medial do úmero</div>
+          <div class="uw"><input type="number" id="paq_bipiconhumero" step="0.1" placeholder="0.0"><span class="un">mm</span></div>
+        </div>
+        <div class="fi"><label>Bicondiliano — Joelho (mm)</label>
+          <div style="font-size:9px;color:var(--mt);margin-bottom:4px">Entre os côndilos do fêmur (articulação do joelho)</div>
+          <div class="uw"><input type="number" id="paq_bicondfemur" step="0.1" placeholder="0.0"><span class="un">mm</span></div>
+        </div>
+        <div class="fi"><label>Bimaleolar — Tornozelo (mm)</label>
+          <div style="font-size:9px;color:var(--mt);margin-bottom:4px">Entre os maléolos da fíbula e da tíbia</div>
+          <div class="uw"><input type="number" id="paq_bimaleolar" step="0.1" placeholder="0.0"><span class="un">mm</span></div>
+        </div>
+      </div>
+      <div class="fi" style="margin-top:4px">
+        <label>Observações do paquímetro ósseo</label>
+        <textarea id="paq_obs" placeholder="Anote achados relevantes, assimetrias ou observações..." style="min-height:55px"></textarea>
+      </div>
+    </div>
+    <div id="wrap-direto" style="display:none">
+      ${fu('fav_gordura_direto','% Gordura (aparelho)','%','step="0.1" oninput="calcComposicao()"','0.0')}
+    </div>
+  </div>
+  <div class="card"><div class="ctit">Composição Corporal — Resultado</div>
+    <div class="g g2" style="gap:9px;margin-bottom:11px">
+      ${rc('res_gordura','% Gordura','%','26px')}${rc('res_mg','Massa Gorda','kg','26px')}${rc('res_mm','Massa Muscular','kg','26px')}${rtag('res_class')}
+    </div>
+    <div class="dv"></div>
+    <div id="comp_detail" style="font-size:12px;color:var(--mt)">Preencha os campos para ver a análise.</div>
+  </div>
+</div>`,
+// ─────────────────────────────────────────────────────────────────
+forca: h+`
+<div class="card" style="margin-bottom:10px"><div class="ctit">Dinamômetro — Força por Grupo Muscular (kgf)</div>
+  <div style="font-size:11px;color:var(--mt);margin-bottom:11px">Uni = Direito/Esquerdo separados · Bi = Bilateral · 2 medições por lado · Média + assimetria automáticos</div>
+  <div id="dino-container"></div>
+</div>
+<div class="g g2">
+  <div class="card"><div class="ctit">1RM Calculado (Brzycki ≤6 reps / Epley 7–10)</div>
+    <div style="font-size:11px;color:var(--mt);margin-bottom:11px">Informe o peso e quantas reps conseguiu. O sistema calcula o 1RM estimado.</div>
+    ${[{id:'supino',lb:'Supino Barra Livre'},{id:'agachamento',lb:'Agachamento'},{id:'terra',lb:'Levantamento Terra'}].map(e=>`
+    <div style="border:1px solid var(--bd);padding:11px;margin-bottom:9px;background:var(--s2)">
+      <div style="font-size:12px;font-weight:500;margin-bottom:9px">🏋️ ${e.lb}</div>
+      <div class="g g4" style="gap:8px;align-items:end">
+        <div class="fi" style="margin:0"><label>Peso usado (kg)</label><div class="uw"><input type="number" id="rm_${e.id}_peso" placeholder="0" step="0.5" oninput="calc1RM('${e.id}')"><span class="un">kg</span></div></div>
+        <div class="fi" style="margin:0"><label>Reps realizadas (1–10)</label><input type="number" id="rm_${e.id}_reps" placeholder="1–10" min="1" max="10" style="width:100%;background:var(--s2);border:1px solid var(--bd);color:var(--tx);padding:8px 10px;font-size:13px;outline:none;border-radius:0" oninput="calc1RM('${e.id}')"></div>
+        <div class="rmc">
+          <div style="font-size:9px;color:var(--mt);font-weight:600">1RM estimado</div>
+          <div class="rmr" id="rm_${e.id}_res">—</div>
+          <div class="rmf" id="rm_${e.id}_form">—</div>
+        </div>
+        <div class="rmc">
+          <div style="font-size:9px;color:var(--mt);font-weight:600">Volume total</div>
+          <div style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:20px;color:var(--ac3)" id="rm_${e.id}_vol">—</div>
+          <div style="font-size:10px;color:var(--mt);margin-top:1px">kg totais</div>
+        </div>
+      </div>
+    </div>`).join('')}
+  </div>
+  <div class="card"><div class="ctit">Repetições Máximas e Funcionais</div>
+    <div class="g g2">
+      ${fu('rep_flexao','Flexão de Braço (máx)','reps')}
+      ${fu('rep_barra','Barra Fixa (máx)','reps')}
+    </div>
+    <div class="dv"></div>
+    <div class="ctit">Abdominal 1 Minuto</div>
+    <div class="g g2" style="gap:8px;align-items:end">
+      <div class="fi" style="margin:0"><label>Repetições</label><div class="uw"><input type="number" id="fav_abd_1min" placeholder="0" oninput="classAbd()"><span class="un">reps</span></div></div>
+      ${rtag('abd_class')}
+    </div>
+    <div class="dv"></div>
+    <div class="ctit">Agachamento Apoio 1 Minuto</div>
+    <div class="g g2" style="gap:8px;align-items:end">
+      <div class="fi" style="margin:0"><label>Repetições</label><div class="uw"><input type="number" id="fav_agach_apoio" placeholder="0" oninput="classAgach()"><span class="un">reps</span></div></div>
+      ${rtag('agach_class')}
+    </div>
+  </div>
+</div>`,
+// ─────────────────────────────────────────────────────────────────
+cardio: h+`
+<!-- PA Monitoramento Completo — agora em Cardiovascular -->
+<div class="card" style="margin-bottom:12px">
+  <div class="ctit">Pressão Arterial — Monitoramento Completo</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:start">
+    <div>
+      <div style="font-size:10px;color:var(--ac);font-weight:700;margin-bottom:6px;letter-spacing:.3px">Repouso <span style="color:var(--mt);font-size:9px">(da anamnese — automático)</span></div>
+      <div class="g g2" style="gap:6px">
+        <div class="fi" style="margin:0"><label>Sistólica</label><div class="uw"><input type="number" id="ft_pa_sist" placeholder="120" oninput="classPAFt()" style="background:rgba(232,255,0,.04);border-color:rgba(232,255,0,.25)"><span class="un">mmHg</span></div></div>
+        <div class="fi" style="margin:0"><label>Diastólica</label><div class="uw"><input type="number" id="ft_pa_diast" placeholder="80" oninput="classPAFt()" style="background:rgba(232,255,0,.04);border-color:rgba(232,255,0,.25)"><span class="un">mmHg</span></div></div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:10px;color:var(--mt);font-weight:600;margin-bottom:6px">Pós-esforço (5 min)</div>
+      <div class="g g2" style="gap:6px">
+        <div class="fi" style="margin:0"><label>Sistólica</label><div class="uw"><input type="number" id="ft_pa_sist_pos" placeholder="—"><span class="un">mmHg</span></div></div>
+        <div class="fi" style="margin:0"><label>Diastólica</label><div class="uw"><input type="number" id="ft_pa_diast_pos" placeholder="—"><span class="un">mmHg</span></div></div>
+      </div>
+    </div>
+    <!-- Recuperação removida conforme solicitado -->
+    <div class="rc">
+      <div class="rl">Status PA</div>
+      <div style="margin-top:4px" id="pa-class-ft"><span class="tag ty">—</span></div>
+      <div style="font-size:10px;color:var(--mt);margin-top:4px" id="glic-ft">Glicose: —</div>
+    </div>
+  </div>
+</div>
+<div class="g g2">
+  <div class="card"><div class="ctit">Teste de Cooper (12 min)</div>
+    <div class="g g2" style="gap:8px;align-items:end;margin-bottom:10px">
+      <div class="fi" style="margin:0"><label>FC Repouso (pré-teste) — da anamnese</label>
+        <div class="uw"><input type="number" id="cooper_fc_rep" placeholder="—" style="background:rgba(184,245,66,.04);border-color:rgba(184,245,66,.2);color:var(--ac);font-weight:600" readonly><span class="un">bpm</span></div>
+        <div style="font-size:9px;color:var(--ac3);margin-top:3px">✓ Preenchido automaticamente da anamnese</div>
+      </div>
+      <div></div>
+    </div>
+    <div class="ctit" style="margin-bottom:8px">FC a cada 2 min durante o teste</div>
+    <div class="g g3" style="gap:7px;margin-bottom:10px">
+      <div class="fi" style="margin:0"><label>2 min</label><div class="uw"><input type="number" id="cooper_fc_2" placeholder="—" oninput="calcCooperFC()"><span class="un">bpm</span></div></div>
+      <div class="fi" style="margin:0"><label>4 min</label><div class="uw"><input type="number" id="cooper_fc_4" placeholder="—" oninput="calcCooperFC()"><span class="un">bpm</span></div></div>
+      <div class="fi" style="margin:0"><label>6 min</label><div class="uw"><input type="number" id="cooper_fc_6" placeholder="—" oninput="calcCooperFC()"><span class="un">bpm</span></div></div>
+      <div class="fi" style="margin:0"><label>8 min</label><div class="uw"><input type="number" id="cooper_fc_8" placeholder="—" oninput="calcCooperFC()"><span class="un">bpm</span></div></div>
+      <div class="fi" style="margin:0"><label>10 min</label><div class="uw"><input type="number" id="cooper_fc_10" placeholder="—" oninput="calcCooperFC()"><span class="un">bpm</span></div></div>
+      <div class="fi" style="margin:0"><label>12 min (final)</label><div class="uw"><input type="number" id="cooper_fc_12" placeholder="—" oninput="calcCooperFC()"><span class="un">bpm</span></div></div>
+    </div>
+    <!-- Mini gráfico de FC -->
+    <div id="cooper-fc-chart" style="display:none;margin-bottom:10px;background:var(--s2);border:1px solid var(--bd);padding:10px 12px">
+      <div style="font-size:10px;color:var(--mt);margin-bottom:8px;font-weight:600">Curva de FC durante o teste</div>
+      <div style="position:relative;height:60px;display:flex;align-items:flex-end;gap:6px" id="cooper-bars"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:4px;font-size:9px;color:var(--mt)">
+        <span>REP</span><span>2min</span><span>4min</span><span>6min</span><span>8min</span><span>10min</span><span>12min</span>
+      </div>
+    </div>
+    <div class="dv"></div>
+    ${fu('fav_cooper','Distância percorrida','m','oninput="calcCooper()"')}
+    <div class="g g2" style="gap:9px;margin-top:8px">${rc('vo2_cooper','VO₂ máx (Cooper)','ml/kg/min','22px')}${rtag('cooper_class')}</div>
+    <div class="dv"></div>
+    ${fu('fav_vo2_direto','VO₂ máx Direto','ml/kg/min','step="0.5"','—')}
+  </div>
+  <div class="card"><div class="ctit">Frequência Cardíaca</div>
+    <div class="g g2" style="gap:9px">
+      <div class="fi"><label>FC Repouso</label><div class="uw"><input type="number" id="fav_fc_rep" placeholder="70" oninput="calcFC()"><span class="un">bpm</span></div></div>
+      ${rc('fc_max','FC Máx (220–idade)','bpm','22px')}
+      ${rc('z1','Zona 1 (50–60%)','bpm','16px')}${rc('z2','Zona 2 (60–70%)','bpm','16px')}
+      ${rc('z3','Zona 3 (70–80%)','bpm','16px')}${rc('z4','Zona 4 (80–90%)','bpm','16px')}
+    </div>
+  </div>
+</div>
+<div class="card" style="margin-top:10px"><div class="ctit">Teste Iô-iô (Yo-Yo Level 1)</div>
+  <div class="g g4">
+    <div class="fi"><label>Nível atingido</label><input type="number" id="fav_ioio_nivel" placeholder="Ex: 12" oninput="calcIoio()"></div>
+    <div class="fi"><label>Shuttle atingido</label><input type="number" id="fav_ioio_shuttle" placeholder="Ex: 5" oninput="calcIoio()"></div>
+    ${rc('ioio_dist','Distância total','m','20px')}${rc('ioio_vo2','VO₂ estimado','ml/kg/min','20px')}
+  </div>
+</div>`,
+// ─────────────────────────────────────────────────────────────────
+funcional: h+`
+<div class="g g2">
+  <div class="card"><div class="ctit">Salto Vertical</div>
+    <div class="rg" id="rg-salto" style="margin-bottom:11px">
+      <div class="ri sel" onclick="selRG('rg-salto',this);toggleSalto('manual')">✏️ Manual</div>
+      <div class="ri" onclick="selRG('rg-salto',this);toggleSalto('camera')">📷 MyJump (câmera)</div>
+    </div>
+    <div class="jd" style="margin-bottom:11px">
+      <div style="font-size:9px;color:var(--mt);letter-spacing:2px;font-weight:600;margin-bottom:3px">Melhor salto</div>
+      <div class="jv" id="salto_display">— cm</div>
+      <div style="font-size:11px;color:var(--mt);margin-top:5px" id="salto_class_txt">Aguardando</div>
+    </div>
+    <div id="salto-manual-wrap">
+      <div class="g g3" style="gap:8px">
+        ${fu('salto_1','Tentativa 1','cm','oninput="calcSalto()"')}
+        ${fu('salto_2','Tentativa 2','cm','oninput="calcSalto()"')}
+        ${fu('salto_3','Tentativa 3','cm','oninput="calcSalto()"')}
+      </div>
+    </div>
+    <div id="salto-camera-wrap" style="display:none">
+      <!-- Sub-modo: câmera ao vivo vs importar vídeo -->
+      <div class="rg" id="rg-mj-modo" style="margin-bottom:10px">
+        <div class="ri sel" onclick="selRG('rg-mj-modo',this);toggleMJModo('live')">📹 Câmera ao vivo</div>
+        <div class="ri" onclick="selRG('rg-mj-modo',this);toggleMJModo('video')">🎬 Importar vídeo</div>
+      </div>
+
+      <!-- MODO AO VIVO -->
+      <div id="mj-live-wrap">
+        <div style="position:relative;background:#000;border:1px solid var(--bd);overflow:hidden;margin-bottom:9px">
+          <video id="mj-video" autoplay playsinline muted style="width:100%;display:block;max-height:185px;object-fit:cover"></video>
+          <canvas id="mj-canvas" style="display:none"></canvas>
+          <div id="mj-overlay" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.72)">
+            <div style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;color:var(--ac)" id="mj-status">Câmera inativa</div>
+            <div style="font-size:10px;color:var(--mt);margin-top:3px" id="mj-sub">Clique Iniciar abaixo</div>
+          </div>
+          <div id="mj-timer" style="position:absolute;top:7px;right:9px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:21px;color:var(--ac);display:none">0 ms</div>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:9px">
+          <button class="btn bp bsm" id="mj-btn-start" onclick="mjIniciar()" style="flex:1">📷 Iniciar câmera</button>
+          <button class="btn bo bsm" id="mj-btn-rec" onclick="mjGravar()" style="flex:1" disabled>⏺ Gravar salto</button>
+          <button class="btn bo bsm" id="mj-btn-stop" onclick="mjParar()" style="flex:1" disabled>⏹ Parar</button>
+        </div>
+        <div style="background:var(--s2);border:1px solid var(--bd);padding:9px 12px;font-size:10px;color:var(--mt);margin-bottom:9px;line-height:1.6">
+          <strong style="color:var(--ac)">Câmera ao vivo:</strong> Toque em <em>Iniciar câmera</em> — o navegador pedirá permissão de acesso. Posicione o celular de lado com o atleta enquadrado. Toque em <em>Gravar salto</em> imediatamente antes do salto. O app detecta o tempo de voo automaticamente.
+        </div>
+      </div>
+
+      <!-- MODO IMPORTAR VÍDEO + MARCAÇÃO MANUAL -->
+      <div id="mj-video-wrap" style="display:none">
+
+        <!-- STEP 1: Escolher vídeo -->
+        <div id="mj-step-load">
+          <div style="font-size:11px;color:var(--mt);margin-bottom:10px;line-height:1.6">
+            Grave o salto de <strong style="color:var(--tx)">lado</strong> com a câmera fixa a ~3m. Você pausará o vídeo nos instantes exatos de decolagem e pouso para marcar.
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button class="btn bp" onclick="document.getElementById('mj-video-input').click()" style="width:100%;padding:12px;font-size:13px">📷 Gravar agora (câmera)</button>
+            <button class="btn bo" onclick="document.getElementById('mj-video-gallery').click()" style="width:100%;padding:12px;font-size:13px">🖼️ Importar da galeria / arquivos</button>
+          </div>
+          <input type="file" id="mj-video-input" accept="video/*" capture="environment" style="display:none" onchange="processarVideo(event)">
+          <input type="file" id="mj-video-gallery" accept="video/*" style="display:none" onchange="processarVideo(event)">
+        </div>
+
+        <!-- STEP 2: Player + marcação -->
+        <div id="mj-step-mark" style="display:none">
+
+          <!-- Altura do atleta -->
+          <div style="background:rgba(232,255,0,.06);border:1px solid rgba(232,255,0,.25);padding:8px 12px;margin-bottom:10px;display:flex;align-items:center;gap:10px">
+            <span style="font-size:11px;color:var(--mt);flex:1">Altura do atleta:</span>
+            <input type="number" id="mj-altura-ref" placeholder="—" step="0.5" style="width:65px;background:var(--s2);border:1px solid var(--bd);color:var(--ac);padding:5px 7px;font-family:'Roboto Mono',monospace;font-size:14px;font-weight:700;outline:none;text-align:right;border-radius:0">
+            <span style="font-size:11px;color:var(--mt)">cm</span>
+          </div>
+
+          <!-- PLAYER NATIVO — Chrome e Safari rodam nativamente -->
+          <video
+            id="mj-video-player"
+            controls
+            playsinline
+            preload="auto"
+            style="width:100%;display:block;background:#000;max-height:240px;border:1px solid var(--bd);border-bottom:none"
+          ></video>
+
+          <!-- Barra de tempo atual + marcadores visuais -->
+          <div style="background:var(--s2);border:1px solid var(--bd);border-top:2px solid var(--ac);padding:10px 12px">
+
+            <!-- Timestamp e frame info -->
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+              <div style="font-family:'Roboto Mono',monospace;font-size:13px;color:var(--ac)" id="mj-frame-info">00:00.000</div>
+              <div style="font-size:10px;color:var(--mt)">Use os controles do player para navegar · pause no frame exato</div>
+            </div>
+
+            <!-- Barra de marcadores visuais (apenas visual, sem scrub) -->
+            <div style="position:relative;height:8px;background:var(--bd);border-radius:2px;margin-bottom:12px;overflow:visible">
+              <div id="mj-prog-fill" style="height:100%;background:rgba(232,255,0,.3);border-radius:2px;width:0%;pointer-events:none"></div>
+              <div id="mj-mark-dec" style="position:absolute;top:-5px;width:4px;height:18px;background:var(--ac3);border-radius:1px;display:none;transform:translateX(-50%)">
+                <div style="position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--ac3);white-space:nowrap;font-weight:700">DEC</div>
+              </div>
+              <div id="mj-mark-pou" style="position:absolute;top:-5px;width:4px;height:18px;background:var(--dg);border-radius:1px;display:none;transform:translateX(-50%)">
+                <div style="position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--dg);white-space:nowrap;font-weight:700">POD</div>
+              </div>
+            </div>
+
+            <!-- Controle de velocidade -->
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:10px">
+              <span style="font-size:10px;color:var(--mt);white-space:nowrap">Velocidade:</span>
+              <div class="rg" id="rg-speed">
+                <div class="ri" onclick="setSpeed(0.1,this)">0.1×</div>
+                <div class="ri" onclick="setSpeed(0.25,this)">0.25×</div>
+                <div class="ri sel" onclick="setSpeed(0.5,this)">0.5×</div>
+                <div class="ri" onclick="setSpeed(1,this)">1×</div>
+              </div>
+              <button class="btn bo bsm" onclick="stepFrame(-1)" style="margin-left:auto" title="Recuar 1 frame">◀ 1f</button>
+              <button class="btn bo bsm" onclick="stepFrame(1)" title="Avançar 1 frame">1f ▶</button>
+              <button class="btn bo bsm" onclick="resetVideo()" title="Trocar vídeo" style="color:var(--mt)">🔄</button>
+            </div>
+
+            <!-- Botões de marcação -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px">
+              <button onclick="marcarDecolagem()" style="background:rgba(0,229,160,.12);border:2px solid var(--ac3);color:var(--ac3);padding:11px 8px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s">
+                🟢 Marcar decolagem
+                <div style="font-size:10px;font-weight:400;margin-top:3px;opacity:.9;font-family:'Roboto Mono',monospace" id="dec-label">—</div>
+              </button>
+              <button onclick="marcarPouso()" style="background:rgba(255,59,48,.1);border:2px solid var(--dg);color:var(--dg);padding:11px 8px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s">
+                🔴 Marcar pouso
+                <div style="font-size:10px;font-weight:400;margin-top:3px;opacity:.9;font-family:'Roboto Mono',monospace" id="pou-label">—</div>
+              </button>
+            </div>
+
+            <!-- Calcular -->
+            <button class="btn bp" onclick="calcularDosMarcadores()" id="btn-calcular" style="width:100%;padding:12px;font-size:14px;opacity:.35;cursor:not-allowed" disabled>
+              📐 Calcular altura e potência
+            </button>
+          </div>
+
+          <!-- Painel de resultados -->
+          <div id="mj-resultado-panel" style="display:none;border:1px solid var(--ac);border-top:none;padding:14px 12px;background:var(--s2)">
+            <div style="font-size:10px;color:var(--mt);margin-bottom:10px;letter-spacing:.3px">Resultado desta tentativa</div>
+            <div class="g g3" style="gap:8px;margin-bottom:8px">
+              <div class="rc"><div class="rl">Tempo de voo</div><div class="rv" id="mj-res-tempo" style="font-size:22px">—</div><div class="ru">ms</div></div>
+              <div class="rc"><div class="rl">Altura do salto</div><div class="rv" id="mj-res-altura" style="font-size:22px">—</div><div class="ru">cm</div></div>
+              <div class="rc"><div class="rl">Potência Lewis</div><div class="rv" id="mj-res-lewis" style="font-size:22px">—</div><div class="ru">W</div></div>
+            </div>
+            <div class="rc" style="margin-bottom:10px">
+              <div class="rl">Potência Sayers <span style="font-size:9px;color:var(--mt)">(Sayers et al. 1999 — mais precisa)</span></div>
+              <div class="rv" id="mj-res-sayers" style="font-size:22px">—</div><div class="ru">W</div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn bp" onclick="confirmarTentativa()" style="flex:1;padding:10px;font-size:13px">✓ Confirmar tentativa</button>
+              <button class="btn bo" onclick="resetMarcadores()" style="padding:10px;font-size:12px">↺ Remarcar</button>
+            </div>
+          </div>
+
+          <!-- Instrução -->
+          <div style="background:var(--s2);border:1px solid var(--bd);border-top:none;padding:8px 12px;font-size:10px;color:var(--mt);line-height:1.7">
+            <strong style="color:var(--ac)">Como usar:</strong>
+            Reduza a velocidade para 0.25× ou 0.5×. Reproduza o vídeo e pause no exato frame em que os <em>pés saem do chão</em> → clique em <strong style="color:var(--ac3)">Marcar decolagem</strong>. Avance quadro a quadro com os botões 1f e pause no frame em que os <em>pés pousam</em> → clique em <strong style="color:var(--dg)">Marcar pouso</strong>. Clique em Calcular.
+          </div>
+        </div>
+
+      </div>
+
+      <div id="mj-tentativas" style="display:flex;flex-direction:column;gap:5px"></div>
+    </div>
+    <div class="g g2" style="gap:8px;margin-top:10px">
+      ${rc('potencia_lewis','Potência Lewis','W','18px')}${rc('tvoo_display','Tempo de voo','ms','18px')}
+    </div>
+    <div class="g g2" style="gap:8px;margin-top:6px">
+      ${rc('potencia_sayers','Potência Sayers','W','18px')}${rc('salto_classificacao','Classificação potência','','18px')}
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <!-- EQUILÍBRIO -->
+    <div class="card"><div class="ctit">Equilíbrio e Mobilidade</div>
+
+      <!-- TESTE FLAMINGO -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+        <label style="font-size:10px;color:var(--mt);font-weight:500;letter-spacing:.3px">Teste Flamingo (s em equilíbrio / 30s)</label>
+        <button onclick="toggleExemplo('ex-flamingo')" style="background:transparent;border:1px solid var(--bd);color:var(--ac);font-size:10px;padding:3px 9px;cursor:pointer;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.3px">▶ Ver exemplo</button>
+      </div>
+      <div class="uw" style="margin-bottom:10px"><input type="number" id="fav_flamingo" placeholder="0" style="width:100%;background:var(--s2);border:1px solid var(--bd);color:var(--tx);padding:8px 10px;font-size:13px;outline:none;border-radius:0;padding-right:24px"><span class="un">s</span></div>
+      <div id="ex-flamingo" style="display:none;margin-bottom:12px;border:1px solid rgba(232,255,0,.2);background:rgba(232,255,0,.04);padding:12px">
+        <div style="font-size:11px;color:var(--ac);font-weight:700;margin-bottom:8px">🦩 Teste Flamingo — Como realizar</div>
+        <div style="font-size:11px;color:var(--tx2);line-height:1.8;margin-bottom:10px">
+          <strong style="color:var(--tx)">Posição:</strong> Em pé sobre uma viga (3cm larg. × 50cm comp.), apoio em apenas um pé com joelho semifletido.<br>
+          <strong style="color:var(--tx)">Execução:</strong> Contar quantos segundos de equilíbrio em 30s totais. Cada vez que o pé sai da viga = 1 queda.<br>
+          <strong style="color:var(--tx)">Alternativa sem viga:</strong> Apoio unipodal no chão, braços ao longo do corpo, olhos abertos.<br>
+          <strong style="color:var(--tx)">Classificação:</strong> Excelente &gt;25s · Bom 15–25s · Regular 8–15s · Fraco &lt;8s
+        </div>
+        <div style="background:var(--s2);border:1px solid var(--bd);padding:10px;text-align:center;font-size:11px;color:var(--mt)">
+          <div style="font-size:28px;margin-bottom:6px">🦩</div>
+          <div>Posição: pé D ou E sobre apoio · joelho ~30° flexão · braços livres · 30 segundos</div>
+          <div style="margin-top:6px;padding:6px 10px;background:rgba(232,255,0,.08);display:inline-block;color:var(--ac);font-size:10px;font-weight:700">Referência: Eurofit Physical Fitness Test Battery</div>
+        </div>
+        <a href="https://www.youtube.com/results?search_query=teste+flamingo+equilíbrio+avaliação+física" target="_blank" style="display:inline-block;margin-top:8px;font-size:10px;color:var(--ac);text-decoration:none;border-bottom:1px solid rgba(232,255,0,.4)">🎬 Buscar vídeo de referência no YouTube →</a>
+      </div>
+
+      <!-- EQUILÍBRIO UNIPODAL -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+        <label style="font-size:10px;color:var(--mt);font-weight:500;letter-spacing:.3px">Equilíbrio Unipodal — olhos fechados</label>
+        <button onclick="toggleExemplo('ex-unipodal')" style="background:transparent;border:1px solid var(--bd);color:var(--ac);font-size:10px;padding:3px 9px;cursor:pointer;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.3px">▶ Ver exemplo</button>
+      </div>
+      <div class="g g2" style="gap:7px;margin-bottom:4px">
+        <div class="fi" style="margin:0"><label>Pé D (s)</label><div class="uw"><input type="number" id="fav_uni_d" placeholder="0"><span class="un">s</span></div></div>
+        <div class="fi" style="margin:0"><label>Pé E (s)</label><div class="uw"><input type="number" id="fav_uni_e" placeholder="0"><span class="un">s</span></div></div>
+      </div>
+      <div id="ex-unipodal" style="display:none;margin-bottom:12px;border:1px solid rgba(232,255,0,.2);background:rgba(232,255,0,.04);padding:12px">
+        <div style="font-size:11px;color:var(--ac);font-weight:700;margin-bottom:8px">🧍 Equilíbrio Unipodal — Como realizar</div>
+        <div style="font-size:11px;color:var(--tx2);line-height:1.8;margin-bottom:10px">
+          <strong style="color:var(--tx)">Posição:</strong> Em pé, peso sobre um pé. Outro pé levemente afastado do chão. Braços ao longo do corpo.<br>
+          <strong style="color:var(--tx)">Execução:</strong> Fechar os olhos e iniciar o cronômetro. Parar ao tocar o chão com o outro pé ou abrir os olhos.<br>
+          <strong style="color:var(--tx)">Repetir:</strong> 3 tentativas por pé — registrar a melhor.<br>
+          <strong style="color:var(--tx)">Classificação:</strong> Excelente &gt;30s · Bom 15–30s · Regular 5–15s · Fraco &lt;5s (adultos jovens)
+        </div>
+        <div style="background:var(--s2);border:1px solid var(--bd);padding:10px;text-align:center;font-size:11px;color:var(--mt)">
+          <div style="font-size:28px;margin-bottom:6px">🧍</div>
+          <div>Pé D → olhos fechados → cronômetro → parar ao perder equilíbrio. Repetir pé E.</div>
+        </div>
+        <a href="https://www.youtube.com/results?search_query=equilíbrio+unipodal+olhos+fechados+teste" target="_blank" style="display:inline-block;margin-top:8px;font-size:10px;color:var(--ac);text-decoration:none;border-bottom:1px solid rgba(232,255,0,.4)">🎬 Buscar vídeo de referência no YouTube →</a>
+      </div>
+
+      <!-- FMS -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+        <label style="font-size:10px;color:var(--mt);font-weight:500;letter-spacing:.3px">FMS Score (1–21)</label>
+        <button onclick="toggleExemplo('ex-fms')" style="background:transparent;border:1px solid var(--bd);color:var(--ac);font-size:10px;padding:3px 9px;cursor:pointer;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:.3px">▶ Ver exemplo</button>
+      </div>
+      <div class="sw" style="margin-bottom:4px"><input type="range" min="1" max="21" value="14" id="fav_fms" oninput="document.getElementById('fms_val').textContent=this.value;classFMS(this.value)"><span class="sv_" id="fms_val">14</span></div>
+      <div style="margin-bottom:4px" id="fms_class"><span class="tag ty">Risco moderado</span></div>
+      <div id="ex-fms" style="display:none;margin-bottom:12px;border:1px solid rgba(232,255,0,.2);background:rgba(232,255,0,.04);padding:12px">
+        <div style="font-size:11px;color:var(--ac);font-weight:700;margin-bottom:8px">⚙️ FMS — Functional Movement Screen</div>
+        <div style="font-size:11px;color:var(--tx2);line-height:1.8;margin-bottom:10px">
+          <strong style="color:var(--tx)">O que é:</strong> 7 padrões de movimento avaliados de 0 a 3 pontos cada (total máx: 21).<br>
+          <strong style="color:var(--tx)">Os 7 testes:</strong> Agachamento profundo · Passo sobre barreira · Afundo em linha · Mobilidade ombros · Levantamento de pernas · Flexão de tronco ativa · Estabilidade rotacional.<br>
+          <strong style="color:var(--tx)">Pontuação por teste:</strong> 0 = dor · 1 = não executa · 2 = executa com compensação · 3 = executa perfeitamente.<br>
+          <strong style="color:var(--tx)">Interpretação:</strong> ≥17 = baixo risco · 14–16 = moderado · ≤13 = alto risco de lesão
+        </div>
+        <a href="https://www.youtube.com/results?search_query=FMS+functional+movement+screen+como+aplicar" target="_blank" style="display:inline-block;font-size:10px;color:var(--ac);text-decoration:none;border-bottom:1px solid rgba(232,255,0,.4)">🎬 Buscar vídeo de referência no YouTube →</a>
+      </div>
+    </div>
+
+</div>
+</div>`,
+// ─────────────────────────────────────────────────────────────────
+flexibilidade: h+`
+<div class="g g2">
+  <div class="card"><div class="ctit">Banco de Wells (Sentar e Alcançar)</div>
+    <div class="g g3" style="gap:9px;align-items:end">
+      ${fu('wells_1','Tentativa 1','cm','step="0.1" oninput="calcWells()"')}
+      ${fu('wells_2','Tentativa 2','cm','step="0.1" oninput="calcWells()"')}
+      ${rc('wells_best','Melhor resultado','cm','23px')}
+    </div>
+    <div class="rc" style="margin-top:9px"><div class="rl">Classificação Flexibilidade</div><div style="margin-top:4px" id="wells_class"><span class="tag ty">—</span></div></div>
+  </div>
+</div>`,
+// ─────────────────────────────────────────────────────────────────
+laudo: h+`
+<div class="card">
+  <div style="font-size:12px;color:var(--mt);margin-bottom:14px">Todos os campos preenchidos aparecem no laudo. Campos não realizados aparecem marcados como "Não realizado".</div>
+  <div style="display:flex;gap:9px;margin-bottom:14px">
+    <button class="btn bp" onclick="abrirLaudo()" style="flex:1;padding:12px;font-size:15px">📄 Gerar laudo completo</button>
+    <button class="btn bo" onclick="abrirModalSalvar()" style="padding:12px;font-size:15px">💾 Salvar</button>
+  </div>
+  <div class="dv"></div>
+  <div class="ctit">Observações do Avaliador</div>
+  <div class="fi"><textarea id="fav_obs_avaliador" style="min-height:90px" placeholder="Recomendações, prioridades de trabalho, encaminhamentos..."></textarea></div>
+  <div class="dv"></div>
+  <div class="ctit">Preview Resumido</div>
+  <div id="laudo-mini" style="font-size:12px;color:var(--mt)">Clique em "Gerar Laudo Completo" para visualizar.</div>
+</div>`,
+  };
+  return map[id]||h+`<div class="card"><p style="color:var(--mt)">Em desenvolvimento.</p></div>`;
+}
+
+// ═══════════════════════════════════════
+// NAVEGAÇÃO
+// ═══════════════════════════════════════
+function renderSec(idx){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  const el=document.getElementById('sec-'+SECS[idx].id);if(el)el.classList.add('on');
+  if(SECS[idx].id==='laudo')atualizarLaudoMini();
+  updateSidebar();updateNavBtns();updateProgress();
+  document.getElementById('secind').textContent=`${idx+1} / ${SECS.length}`;
+}
+function goSec(idx){secaoAtual=idx;renderSec(idx);window.scrollTo(0,0)}
+function navSec(dir){secaoAtual=Math.max(0,Math.min(SECS.length-1,secaoAtual+dir));renderSec(secaoAtual);window.scrollTo(0,0)}
+function updateNavBtns(){document.getElementById('bprev').disabled=secaoAtual===0;document.getElementById('bnext').disabled=secaoAtual===SECS.length-1}
+function updateProgress(){const p=Math.round(((secaoAtual+1)/SECS.length)*100);document.getElementById('pfill').style.width=p+'%';document.getElementById('pct').textContent=p+'%'}
+
+// ═══════════════════════════════════════
+// UI HELPERS
+// ═══════════════════════════════════════
+function selRG(gid,el){document.querySelectorAll(`#${gid} .ri`).forEach(r=>r.classList.remove('sel'));el.classList.add('sel')}
+function toggleExemplo(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  const open=el.style.display==='block';
+  el.style.display=open?'none':'block';
+  // Atualizar texto do botão
+  const btn=el.previousElementSibling?.querySelector?.('button')||el.parentElement?.querySelector('button[onclick*="'+id+'"]');
+  if(btn) btn.textContent=open?'▶ Ver exemplo':'▼ Fechar exemplo';
+}
+function toggleCk(el){el.classList.toggle('ck')}
+// ── FOTOS EQUILÍBRIO ──
+function abrirFotoEquilibrio(){ document.getElementById('eq-foto-camera').click(); }
+function processarFotoEq(event){
+  const file=event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const b64=e.target.result;
+    document.getElementById('eq-foto-img').src=b64;
+    document.getElementById('eq-foto-img').style.display='block';
+    document.getElementById('eq-foto-ph').style.display='none';
+    document.getElementById('eq-foto-del').style.display='block';
+    document.getElementById('eq-foto-slot').style.borderColor='var(--ac)';
+    document.getElementById('eq-foto-slot').style.borderStyle='solid';
+  };
+  reader.readAsDataURL(file);event.target.value='';
+}
+function removerFotoEq(){
+  document.getElementById('eq-foto-img').src='';document.getElementById('eq-foto-img').style.display='none';
+  document.getElementById('eq-foto-ph').style.display='block';document.getElementById('eq-foto-del').style.display='none';
+  document.getElementById('eq-foto-slot').style.borderColor='var(--bd)';document.getElementById('eq-foto-slot').style.borderStyle='dashed';
+}
+// ── FOTOS ──
+let fotoAtual = null; // 'frente' | 'lateral' | 'costas'
+const fotoData = {}; // armazena base64 de cada foto
+
+function abrirFoto(pos){
+  fotoAtual = pos;
+  document.getElementById('foto-choice-title').textContent = `Foto — ${pos.charAt(0).toUpperCase()+pos.slice(1)}`;
+  const modal = document.getElementById('foto-choice-modal');
+  modal.style.display = 'flex';
+}
+function fecharFotoModal(){
+  document.getElementById('foto-choice-modal').style.display = 'none';
+  fotoAtual = null;
+}
+function usarCamera(){
+  fecharFotoModal();
+  // capture="environment" = câmera traseira nativamente
+  const inp = document.getElementById('foto-input');
+  inp.setAttribute('capture','environment');
+  inp.dataset.pos = fotoAtual || 'frente';
+  // Pequeno delay para iOS não bloquear
+  setTimeout(()=>inp.click(), 100);
+  fotoAtual = inp.dataset.pos;
+}
+function usarGaleria(){
+  fecharFotoModal();
+  const inp = document.getElementById('foto-input-gallery');
+  inp.dataset.pos = fotoAtual || 'frente';
+  setTimeout(()=>inp.click(), 100);
+  fotoAtual = inp.dataset.pos;
+}
+function processarFoto(event){
+  const file = event.target.files[0];
+  const pos = event.target.dataset.pos || fotoAtual || 'frente';
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const base64 = e.target.result;
+    fotoData[pos] = base64;
+    // Mostrar preview
+    const img = document.getElementById('img-'+pos);
+    const prev = document.getElementById('prev-'+pos);
+    const ph = document.getElementById('ph-'+pos);
+    const fac = document.getElementById('fac-'+pos);
+    const slot = document.getElementById('foto-'+pos);
+    if(img){ img.src = base64; }
+    if(prev) prev.style.display = 'block';
+    if(ph) ph.style.display = 'none';
+    if(fac) fac.style.display = 'flex';
+    if(slot){ slot.style.borderColor = 'var(--ac)'; slot.style.borderStyle = 'solid'; }
+    notif_(`✓ Foto ${pos} salva`);
+  };
+  reader.readAsDataURL(file);
+  event.target.value = ''; // reset para permitir mesma foto
+}
+function removerFoto(pos){
+  delete fotoData[pos];
+  const img = document.getElementById('img-'+pos);
+  const prev = document.getElementById('prev-'+pos);
+  const ph = document.getElementById('ph-'+pos);
+  const fac = document.getElementById('fac-'+pos);
+  const slot = document.getElementById('foto-'+pos);
+  if(img) img.src = '';
+  if(prev) prev.style.display = 'none';
+  if(ph) ph.style.display = 'flex';
+  if(fac) fac.style.display = 'none';
+  if(slot){ slot.style.borderColor = 'var(--bd)'; slot.style.borderStyle = 'dashed'; }
+}
+
+// ── VÍDEO SALTO ──
+// ═══════════════════════════════════════
+// VÍDEO — MARCAÇÃO MANUAL DE FRAMES
+// ═══════════════════════════════════════
+// ═══════════════════════════════════════
+// VÍDEO — PLAYER NATIVO + MARCAÇÃO DE FRAMES
+// ═══════════════════════════════════════
+let mjVideoFile = null;
+let mjVideoFPS  = 30;
+let mjTdec      = null;
+let mjTpou      = null;
+
+function toggleMJModo(modo){
+  document.getElementById('mj-live-wrap').style.display = modo==='live' ? 'block' : 'none';
+  document.getElementById('mj-video-wrap').style.display = modo==='video' ? 'block' : 'none';
+  if(modo !== 'live') mjParar();
+}
+
+function processarVideo(event){
+  const file = event.target.files[0];
+  if(!file){ return; }
+  mjVideoFile = file;
+  mjTdec = null;
+  mjTpou = null;
+
+  // Criar URL e atribuir ao player nativo — deixar controls intactos
+  const url = URL.createObjectURL(file);
+  const p   = document.getElementById('mj-video-player');
+
+  // Limpar src antigo e reatribuir
+  p.pause();
+  p.removeAttribute('src');
+  p.load();
+  p.src = url;
+
+  // Aguardar metadata para iniciar
+  p.onloadedmetadata = function(){
+    p.playbackRate = 0.5;
+    atualizarProgresso();
+    // Puxar altura do atleta da avaliação
+    const alt = document.getElementById('fav_altura')?.value;
+    const ref = document.getElementById('mj-altura-ref');
+    if(alt && ref && !ref.value) ref.value = alt;
+  };
+
+  // Atualizar barra de progresso e timestamp conforme o vídeo avança
+  p.ontimeupdate = atualizarProgresso;
+
+  // Mostrar step de marcação
+  document.getElementById('mj-step-load').style.display  = 'none';
+  document.getElementById('mj-step-mark').style.display  = 'block';
+  document.getElementById('mj-resultado-panel').style.display = 'none';
+  resetMarcadores();
+
+  event.target.value = '';
+  notif_('✓ Vídeo carregado');
+}
+
+function atualizarProgresso(){
+  const p    = document.getElementById('mj-video-player');
+  const fill = document.getElementById('mj-prog-fill');
+  const inf  = document.getElementById('mj-frame-info');
+  if(!p) return;
+  const dur = p.duration || 0;
+  const cur = p.currentTime || 0;
+  if(fill && dur) fill.style.width = ((cur/dur)*100)+'%';
+  if(inf){
+    const min   = Math.floor(cur/60);
+    const sec   = Math.floor(cur%60);
+    const ms    = Math.round((cur%1)*1000);
+    const frame = Math.round(cur * mjVideoFPS);
+    inf.textContent = `${String(min).padStart(2,'0')}:${String(sec).padStart(2,'0')}.${String(ms).padStart(3,'0')}  ·  f${frame}`;
+  }
+  // Posicionar marcadores visuais na barra
+  if(dur){
+    const dm = document.getElementById('mj-mark-dec');
+    const pm = document.getElementById('mj-mark-pou');
+    if(dm && mjTdec!==null) dm.style.left = ((mjTdec/dur)*100)+'%';
+    if(pm && mjTpou!==null) pm.style.left = ((mjTpou/dur)*100)+'%';
+  }
+}
+
+function setSpeed(v, el){
+  const p = document.getElementById('mj-video-player');
+  if(p) p.playbackRate = v;
+  document.querySelectorAll('#rg-speed .ri').forEach(r => r.classList.remove('sel'));
+  if(el) el.classList.add('sel');
+}
+
+function stepFrame(n){
+  const p = document.getElementById('mj-video-player');
+  if(!p || !p.duration) return;
+  p.pause();
+  const dur = 1 / mjVideoFPS;
+  p.currentTime = Math.max(0, Math.min(p.duration, p.currentTime + n * dur));
+  // Aguardar seek para atualizar display
+  p.onseeked = function(){ atualizarProgresso(); p.onseeked = null; };
+}
+
+function abrirVideoInput(){
+  document.getElementById('mj-video-input').click();
+}
+function resetVideo(){
+  const p = document.getElementById('mj-video-player');
+  if(p){ p.pause(); p.removeAttribute('src'); p.load(); }
+  mjVideoFile = null; mjTdec = null; mjTpou = null;
+  document.getElementById('mj-step-load').style.display  = 'block';
+  document.getElementById('mj-step-mark').style.display  = 'none';
+  document.getElementById('mj-resultado-panel').style.display = 'none';
+}
+
+function marcarDecolagem(){
+  const p = document.getElementById('mj-video-player');
+  if(!p || !p.src){ notif_('Carregue um vídeo primeiro'); return; }
+  p.pause();
+  mjTdec = p.currentTime;
+  const el = document.getElementById('dec-label');
+  if(el) el.textContent = formatTs(mjTdec);
+  const mark = document.getElementById('mj-mark-dec');
+  if(mark){ mark.style.display = 'block'; atualizarProgresso(); }
+  _checkBtnCalc();
+  notif_('🟢 Decolagem: ' + formatTs(mjTdec));
+}
+
+function marcarPouso(){
+  const p = document.getElementById('mj-video-player');
+  if(!p || !p.src){ notif_('Carregue um vídeo primeiro'); return; }
+  p.pause();
+  mjTpou = p.currentTime;
+  const el = document.getElementById('pou-label');
+  if(el) el.textContent = formatTs(mjTpou);
+  const mark = document.getElementById('mj-mark-pou');
+  if(mark){ mark.style.display = 'block'; atualizarProgresso(); }
+  _checkBtnCalc();
+  notif_('🔴 Pouso: ' + formatTs(mjTpou));
+}
+
+function _checkBtnCalc(){
+  const btn = document.getElementById('btn-calcular');
+  const ok  = mjTdec !== null && mjTpou !== null;
+  if(btn){
+    btn.disabled = !ok;
+    btn.style.opacity  = ok ? '1' : '.35';
+    btn.style.cursor   = ok ? 'pointer' : 'not-allowed';
+  }
+}
+
+function resetMarcadores(){
+  mjTdec = null; mjTpou = null;
+  const dl = document.getElementById('dec-label'); if(dl) dl.textContent = '—';
+  const pl = document.getElementById('pou-label'); if(pl) pl.textContent = '—';
+  const dm = document.getElementById('mj-mark-dec'); if(dm) dm.style.display = 'none';
+  const pm = document.getElementById('mj-mark-pou'); if(pm) pm.style.display = 'none';
+  const fp = document.getElementById('mj-prog-fill'); if(fp) fp.style.width = '0%';
+  _checkBtnCalc();
+  const rp = document.getElementById('mj-resultado-panel'); if(rp) rp.style.display = 'none';
+}
+
+function formatTs(t){
+  if(t === null || t === undefined) return '—';
+  const min = Math.floor(t/60);
+  const sec = Math.floor(t%60);
+  const ms  = Math.round((t%1)*1000);
+  return `${String(min).padStart(2,'0')}:${String(sec).padStart(2,'0')}.${String(ms).padStart(3,'0')}`;
+}
+
+// ─── CÁLCULO PRINCIPAL ───────────────────────────────────
+function calcularDosMarcadores(){
+  if(mjTdec===null || mjTpou===null){ notif_('Marque decolagem e pouso primeiro'); return; }
+  if(mjTentativas.length >= 3){ notif_('Máximo 3 tentativas'); return; }
+
+  // Garantir ordem correta
+  const tInicio = Math.min(mjTdec, mjTpou);
+  const tFim    = Math.max(mjTdec, mjTpou);
+
+  const tempoVoo_s  = tFim - tInicio;
+  const tempoVoo_ms = Math.round(tempoVoo_s * 1000);
+
+  // Validade mínima: salto humano ≥ 100ms, ≤ 1200ms
+  if(tempoVoo_ms < 100){ notif_('Tempo muito curto — verifique os marcadores'); return; }
+  if(tempoVoo_ms > 1200){ notif_('Tempo muito longo — verifique os marcadores'); return; }
+
+  // h = g × t² / 8   (t = tempo total de voo)
+  const g    = 9.81;
+  const h_m  = g * Math.pow(tempoVoo_s, 2) / 8;
+  const h_cm = h_m * 100;
+
+  // Massa do atleta
+  const massa = getPeso() || 70;
+
+  // Potência Lewis: P = √(4.9 × m × h)   [W]
+  const potLewis = Math.sqrt(4.9 * massa * h_m);
+
+  // Potência Sayers (1999): P = (60.7 × h_cm) + (45.3 × kg) − 2055   [W]
+  // Válida para h entre 20–80cm e massa 40–140kg
+  const potSayers = (60.7 * h_cm) + (45.3 * massa) - 2055;
+
+  // Exibir no painel de resultado
+  document.getElementById('mj-res-tempo').textContent  = tempoVoo_ms;
+  document.getElementById('mj-res-altura').textContent = h_cm.toFixed(1);
+  document.getElementById('mj-res-lewis').textContent  = potLewis.toFixed(0);
+  document.getElementById('mj-res-sayers').textContent = Math.max(0, potSayers).toFixed(0);
+  document.getElementById('mj-resultado-panel').style.display = 'block';
+
+  // Guardar para confirmar
+  window._mjPendente = { ms: tempoVoo_ms, cm: parseFloat(h_cm.toFixed(1)), lewis: potLewis, sayers: potSayers };
+  notif_(`📐 ${h_cm.toFixed(1)} cm · ${tempoVoo_ms} ms`);
+}
+
+function confirmarTentativa(){
+  const p = window._mjPendente;
+  if(!p) return;
+  mjTentativas.push({ms: p.ms, cm: p.cm});
+
+  const wrap = document.getElementById('mj-tentativas');
+  if(wrap) wrap.innerHTML += `<div style="display:grid;grid-template-columns:auto 1fr 1fr 1fr 1fr;gap:6px;align-items:center;padding:8px 11px;background:var(--su);border:1px solid var(--bd);font-size:12px;margin-bottom:4px">
+    <span style="color:var(--mt);font-size:10px">T${mjTentativas.length}</span>
+    <span style="font-family:'Roboto Mono',monospace;color:var(--ac3)">${p.ms} ms</span>
+    <span style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:17px;color:var(--ac)">${p.cm.toFixed(1)} cm</span>
+    <span style="font-family:'Roboto Mono',monospace;font-size:11px;color:var(--mt)">Lewis<br>${p.lewis.toFixed(0)}W</span>
+    <span style="font-family:'Roboto Mono',monospace;font-size:11px;color:var(--mt)">Sayers<br>${Math.max(0,p.sayers).toFixed(0)}W</span>
+  </div>`;
+
+  // Atualizar displays globais com o melhor resultado
+  const melhor    = Math.max(...mjTentativas.map(t=>t.cm));
+  const melhorObj = mjTentativas.find(t=>t.cm===melhor);
+  document.getElementById('salto_display').textContent    = melhor.toFixed(1)+' cm';
+  document.getElementById('tvoo_display').textContent     = melhorObj?.ms || '—';
+  document.getElementById('salto_class_txt').textContent  = melhor>=65?'Excelente ⚡':melhor>=50?'Bom':melhor>=35?'Regular':'Fraco';
+  document.getElementById('potencia_lewis').textContent   = Math.sqrt(4.9*(getPeso()||70)*melhor/100).toFixed(0)+' W';
+
+  // Adicionar Sayers ao display de potência se existir
+  const elSayers = document.getElementById('potencia_sayers');
+  if(elSayers && melhorObj){
+    const ms = mjTentativas.find(t=>t.cm===melhor);
+    // Recalcular Sayers para o melhor
+    const hm = melhor/100;
+    elSayers.textContent = Math.max(0,(60.7*melhor)+(45.3*(getPeso()||70))-2055).toFixed(0)+' W';
+  }
+
+  window._mjPendente = null; // resultado pendente de confirmação
+  resetMarcadores();
+  notif_(`✓ Tentativa ${mjTentativas.length} confirmada`);
+
+  if(mjTentativas.length >= 3){
+    notif_('✓ 3 tentativas concluídas');
+    document.getElementById('btn-calcular').disabled = true;
+  }
+}
+function oModal(id){document.getElementById(id).classList.add('open')}
+function fModal(id){document.getElementById(id).classList.remove('open')}
+function notif_(msg){const n=document.getElementById('notif');n.textContent=msg;n.classList.add('show');setTimeout(()=>n.classList.remove('show'),2500)}
+</script>
+</body>
+</html>
+"""
+with open('/home/claude/apex_template.html','w',encoding='utf-8') as f:
+    f.write(html)
+print(f"Template gravado: {len(html)} chars")
